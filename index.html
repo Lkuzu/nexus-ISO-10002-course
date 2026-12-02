@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Complaints in Practice: staff training</title>
+<style>
+/* Layout: light white masthead, module rail on the left (chips on phones), one module at a time in the main column. */
+:root{
+  color-scheme:light;
+  --bg:#F5F7FA; --surface:#FFFFFF; --ink:#1F2336; --muted:#5A6479; --line:#DCE2EA;
+  --navy:#1F2336; --red:#B80F2E; --tint:#EBF0F5; --soft:#F0F3F8;
+  --ok:#17744A; --okbg:#E6F4EC; --bad:#B80F2E; --badbg:#FCEAED; --warn:#8F5500; --warnbg:#FBF1DE;
+  --fd:Arial,Helvetica,sans-serif; --fb:Arial,Helvetica,sans-serif; --slate:#475569; --mid:#94A3B8; --navy2:#2F3A5C;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);margin:0}
+h1,h2,h3,h4{font-family:var(--fd);letter-spacing:0;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.2vw,2.8rem);font-weight:700}
+h2{font-size:clamp(1.55rem,3vw,2.05rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:700}
+h4{font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:var(--red)}
+.mast{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:#fff;border-bottom:3px solid var(--red)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--navy)}
+.mast-in{display:flex;align-items:center;gap:16px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));max-width:1240px;margin:auto}
+.wm{font:700 1.3rem var(--fb);color:#fff;white-space:nowrap}.wm i{color:var(--red);font-style:normal;padding:0 1px}.wm span{color:var(--mid);font-weight:400;font-size:.9rem;margin-left:6px}
+.hero{position:relative}
+.foot{background:var(--navy);color:var(--mid);font-size:.85rem;margin-top:24px}.foot-in{max-width:1240px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px));display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.certwrap{max-width:920px;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 10px rgba(31,35,54,.08);overflow:hidden}
+.certwrap svg{display:block;width:100%;height:auto}
+.logo i{color:var(--red);font-style:normal;padding:0 1px}
+.mast-t{flex:1;min-width:0;font-family:var(--fd);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{display:flex;align-items:center;gap:8px;font-size:.85rem;white-space:nowrap;color:#CBD5E1}
+.bar{width:110px;height:8px;background:var(--navy2);border-radius:4px;overflow:hidden}
+.bar b{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1240px;margin:auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.rail{position:sticky;top:80px;align-self:start;display:flex;flex-direction:column;gap:4px}
+.rail button{display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:9px 10px;font:500 .95rem var(--fb);color:var(--ink);cursor:pointer;border-radius:0 6px 6px 0}
+.rail button:hover{background:var(--tint)}
+.rail button[aria-current="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(31,35,54,.08);border-left-color:var(--red);font-weight:600}
+.rail .n{font-family:var(--fd);font-size:1.05rem;color:var(--muted);width:1.4em}
+.rail .tick{margin-left:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.rail .done .tick{background:var(--ok);border-color:var(--ok);color:#fff}
+.rail .tick svg{width:11px;height:11px;display:none}.rail .done .tick svg{display:block}
+svg.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{min-width:0}
+.hero{padding:26px 30px 24px;margin-bottom:16px;background:var(--navy);color:#fff;border-radius:10px}
+
+.hero h1,.hero h2{color:#fff}
+.hero p{color:#E2E8F0;font-size:1.05rem}
+.hero .kick{font-family:var(--fd);text-transform:uppercase;letter-spacing:.16em;color:var(--mid);font-size:.8rem;font-weight:700;margin-bottom:8px}
+.sec{margin:30px 0 12px}
+.sec h3{margin-bottom:6px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.card h3{font-size:1.2rem;margin-bottom:6px}
+.card p:last-child{margin-bottom:0}
+.card .ic{width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;margin-bottom:10px}
+.callout{border-left:4px solid var(--red);background:var(--surface);border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.callout b.t{font-family:var(--fd);text-transform:uppercase;letter-spacing:.07em;color:var(--red);display:block;font-size:.95rem}
+.callout p:last-child{margin:0}
+.pill{display:inline-block;font:600 .72rem var(--fb);letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--tint);color:var(--ink)}
+.pill.r{background:var(--red);color:#fff}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.w{background:var(--warnbg);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--fd);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;background:var(--navy);color:#fff}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.scroll table{min-width:520px}
+.btn{font:600 .95rem var(--fb);background:var(--navy);color:#fff;border:0;border-radius:7px;padding:9px 16px;cursor:pointer}
+.btn.red{background:var(--red);color:#fff}.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:600 .9rem var(--fb);background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:7px 13px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+ul.t{margin:0 0 .8em;padding-left:1.15em}ul.t li{margin:.25em 0}
+.say,.avoid{border-radius:8px;padding:10px 14px;font-size:.95rem}
+.say{background:var(--okbg)}.avoid{background:var(--badbg)}
+.say b,.avoid b{font-family:var(--fd);text-transform:uppercase;letter-spacing:.07em;display:block}
+.say b{color:var(--ok)}.avoid b{color:var(--bad)}
+/* quiz + scenarios */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.q .qt{font-weight:600;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--badbg);border-color:var(--bad);opacity:.85}
+.fb{font-size:.93rem;margin-top:8px;padding:8px 12px;border-radius:7px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.mock{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden;margin:10px 0 14px}
+.mock .mh{background:var(--tint);padding:8px 14px;font-size:.85rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mock .mb{padding:12px 14px}
+.mock .att{display:inline-flex;gap:6px;align-items:center;margin-top:6px;font-size:.85rem;background:var(--warnbg);color:var(--warn);padding:3px 9px;border-radius:6px}
+.bub{max-width:86%;padding:8px 12px;border-radius:12px;margin:6px 0;background:var(--tint)}
+.bub.me{margin-left:auto;background:var(--soft)}
+.bub small{display:block;opacity:.7;font-size:.75rem}
+.slist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.sbtn{display:flex;gap:12px;text-align:left;align-items:flex-start;background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:12px 14px;border-radius:10px;cursor:pointer;font:inherit}
+.sbtn:hover{border-color:var(--navy)}
+.sbtn .ic{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.sbtn b{display:block;font-family:var(--fd);font-size:1.15rem;line-height:1.15}
+.sbtn small{color:var(--muted)}
+/* journey */
+details.j{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+details.j summary{cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:12px;font-weight:600;list-style:none}
+details.j summary::-webkit-details-marker{display:none}
+details.j summary .num{font-family:var(--fd);font-size:1.4rem;background:var(--red);color:#fff;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;flex:none}
+details.j summary small{font-weight:400;color:var(--muted);margin-left:auto;text-align:right}
+details.j .jb{padding:2px 16px 16px}
+/* ladder */
+.lad{display:grid;gap:8px}
+.lv{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.lv .no{font-family:var(--fd);font-size:1.6rem;color:var(--navy);background:var(--tint);height:44px;border-radius:9px;display:grid;place-items:center}
+.lv.on{border-color:var(--red);box-shadow:0 0 0 3px var(--badbg)}.lv.on .no{background:var(--red);color:#fff}
+.lv small{color:var(--muted);display:block}
+input[type=range]{width:100%;accent-color:#B80F2E}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:600}
+.fld input,.fld select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.tg{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);cursor:pointer;margin-bottom:8px}
+.tg input{margin-top:4px;width:18px;height:18px;accent-color:#B80F2E}
+.res{border-radius:10px;padding:14px 18px;color:#fff;margin-top:12px}
+.res h3{font-size:1.8rem}
+.res.p1{background:var(--red)}.res.p2{background:#8F5500}.res.p3{background:#2C5E8A}.res.p4{background:#55637A}
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:left}
+.m2{color:var(--ok);font-weight:700}.m1{color:var(--warn);font-weight:700}.m0{color:var(--muted)}
+.hl{background:var(--tint);border-radius:3px;padding:0 2px}
+.pid span.w{cursor:pointer;border-bottom:2px dotted var(--muted);padding:0 1px}
+.pid span.w.sel{background:var(--warnbg);border-bottom-color:var(--warn)}
+.pid span.w.good{background:var(--okbg);border-bottom-color:var(--ok)}
+.pid span.w.bad{background:var(--badbg);border-bottom-color:var(--bad)}
+.cert{border:3px double var(--navy);background:var(--surface);border-radius:6px;padding:32px 24px;text-align:center;margin-top:16px}
+.cert h2{color:var(--red)}
+.cert .nm{font-family:var(--fd);font-size:2.4rem;font-weight:700;margin:10px 0;border-bottom:2px solid var(--line);display:inline-block;padding:0 24px}
+.sort{display:grid;gap:8px}
+.sortrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+.sortrow .ch{display:flex;gap:6px;flex-wrap:wrap}
+.sortrow .ch button{font:600 .8rem var(--fb);padding:5px 10px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.sortrow .ch button.ok{background:var(--okbg);border-color:var(--ok)}.sortrow .ch button.no{background:var(--badbg);border-color:var(--bad)}
+.sortrow .why{grid-column:1/-1;font-size:.88rem;color:var(--muted)}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
+@media(max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:14px}
+  .rail{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:6px}
+  .rail button{border:1px solid var(--line);border-radius:99px;white-space:nowrap;padding:7px 12px;background:var(--surface)}
+  .rail button[aria-current="true"]{border-color:var(--red)}
+  .rail .tick,.rail .lbl-long{display:none}
+  .mast-t{display:none}.bar{width:70px}
+  .hero{padding:20px 18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.who{color:#fff;font-weight:700;font-size:.85rem;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idp{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;padding:14px 16px;margin:0 0 16px}
+.idp h3{margin:0 0 2px}.idp p{margin:0;color:var(--muted);font-size:.92rem}
+.idp input{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:7px;min-width:260px;max-width:100%}
+.act{display:grid;gap:10px}.act .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stp{display:flex;gap:12px;align-items:flex-start}.stp .c{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;flex:none;font-size:.85rem}
+@media(max-width:640px){.who{display:none}}
+
+/* ---- infographics ---- */
+.inf{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 10px;margin:14px 0}
+.inf>h4{margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:14px 0}
+.stat{background:var(--navy);color:#fff;border-radius:10px;padding:14px 12px;text-align:center}
+.stat b{display:block;font-size:2rem;line-height:1.05;font-weight:700}
+.stat span{font-size:.78rem;color:#CBD5E1;text-transform:uppercase;letter-spacing:.08em}
+.stat.r{background:var(--red)}
+.flow{display:flex;gap:16px;margin-bottom:8px}
+.fs{flex:1 1 0;min-width:0;position:relative;background:var(--tint);border-radius:9px;padding:12px 10px;text-align:center;font-size:.88rem;line-height:1.35;border:0;font-family:inherit;color:var(--ink)}
+.fs b{display:block;font-size:.95rem;margin-bottom:2px}
+.fs::after{content:"";position:absolute;right:-13px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:7px solid var(--red);border-right:0}
+.fs:last-child::after{display:none}
+.fs .c{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;margin:0 auto 6px;font-weight:700}
+.fs .c svg{width:20px;height:20px}
+.flow.good .fs .c{background:var(--ok)}.flow.good .fs{background:var(--okbg)}.flow.good .fs::after{border-left-color:var(--ok)}
+.flow.bad .fs{background:var(--badbg)}
+.flow.navy .fs .c{background:var(--navy)}
+button.fs{cursor:pointer}button.fs:hover{outline:2px solid var(--red)}
+.flow.s8{flex-wrap:wrap;row-gap:12px}.flow.s8 .fs{flex:1 1 calc(25% - 16px)}.flow.s8 .fs:nth-child(4n)::after{display:none}
+.lane-t{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:6px 0 6px}
+.lane-t.g{color:var(--ok)}.lane-t.b{color:var(--red)}
+.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:stretch}
+.hub .n{background:var(--tint);border-radius:9px;padding:10px 8px;text-align:center;font-size:.82rem;line-height:1.3;display:flex;flex-direction:column;justify-content:center}
+.hub .n b{font-size:.92rem;display:block}
+.hub .core{background:var(--red);color:#fff;border-radius:50%;aspect-ratio:1;max-height:150px;margin:auto;width:100%;max-width:150px;display:grid;place-items:center;text-align:center;font-weight:700;padding:10px}
+.dec{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:16px;align-items:stretch}
+.dec>.fs::after{display:block}
+.dec .out{display:grid;gap:10px}
+.dec .o{border-radius:9px;padding:12px;color:#fff;font-size:.88rem;line-height:1.35}
+.dec .o b{display:block;font-size:1rem}
+.dec .o.r{background:var(--red)}.dec .o.n{background:var(--navy)}
+.gt{display:grid;grid-template-columns:44px 1fr;gap:10px 10px;align-items:center}
+.gt .lbl{font-weight:700;color:var(--navy)}
+.gt .lane{position:relative;height:34px;background:var(--tint);border-radius:7px}
+.gt .bar2{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--navy);color:#fff;font-size:.78rem;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;white-space:nowrap}
+.gt .bar2.r{background:var(--red)}.gt .bar2.s{background:var(--slate)}
+.gt .dot{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:3px solid var(--navy);z-index:2}
+.gt .dia{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;background:#fff;border:3px solid var(--red);transform:rotate(45deg);z-index:2}
+.gt .ax{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);margin-top:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8rem;color:var(--muted);margin:10px 0 4px}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+.legend .d{width:12px;height:12px;border-radius:50%;border:3px solid var(--navy);background:#fff}
+.legend .m{width:11px;height:11px;border:3px solid var(--red);background:#fff;transform:rotate(45deg)}
+.legend .b{width:18px;height:10px;background:var(--navy);border-radius:3px}
+.hb{display:grid;grid-template-columns:minmax(120px,210px) 1fr;gap:8px 12px;align-items:center;font-size:.88rem}
+.hb .t{height:28px;background:var(--tint);border-radius:6px;position:relative}
+.hb .t b{position:absolute;left:0;top:0;bottom:0;background:var(--navy);border-radius:6px;color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:.8rem;min-width:30px}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:6px 0}
+.tl div{color:#fff;padding:10px 8px;font-size:.82rem;line-height:1.3;text-align:center}
+.tl div:first-child{border-radius:8px 0 0 8px}.tl div:last-child{border-radius:0 8px 8px 0}
+.tl b{display:block;font-size:.92rem}
+.par{background:repeating-linear-gradient(135deg,var(--red),var(--red) 10px,#9d0c26 10px,#9d0c26 20px);color:#fff;border-radius:8px;padding:10px 12px;font-size:.85rem;margin:6px 0 10px}
+.cv{display:grid;grid-template-columns:1fr 34px 1.1fr 34px 1fr;align-items:center;gap:6px}
+.cv .src{display:grid;gap:8px}
+.cv .src div{background:var(--tint);border-radius:9px;padding:10px;display:flex;gap:10px;align-items:center;font-size:.88rem}
+.cv .src .ci{width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.cv .src .ci svg{width:16px;height:16px}
+.cv .ar{color:var(--red);font-size:1.5rem;text-align:center;font-weight:700}
+.cv .core2{background:var(--navy);color:#fff;border-radius:10px;padding:16px 12px;text-align:center;font-size:.9rem}
+.cv .core2 b{display:block;font-size:1.05rem}
+.cv .outs{display:grid;gap:8px}.cv .outs div{background:var(--okbg);color:var(--ok);font-weight:700;border-radius:9px;padding:10px;text-align:center;font-size:.88rem}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tk{border:1px solid var(--line);border-radius:9px;overflow:hidden;font-size:.88rem}
+.tk .h{padding:8px 12px;font-weight:700;color:#fff;display:flex;justify-content:space-between}
+.tk.ok .h{background:var(--ok)}.tk.no .h{background:var(--red)}
+.tk .rw{padding:8px 12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.tk .rw span:first-child{color:var(--muted)}
+.tk .bad{background:var(--badbg);color:var(--red);font-weight:700;text-decoration:line-through}
+.tk .good{color:var(--ok);font-weight:700}
+.ring{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center}
+.ring svg.rg{width:200px;height:200px}
+.tp{display:grid;grid-template-columns:minmax(110px,190px) 1fr 44px;gap:8px 10px;align-items:center;font-size:.88rem;margin:6px 0}
+.tp .t{height:14px;background:var(--tint);border-radius:7px;overflow:hidden}.tp .t b{display:block;height:100%;border-radius:7px}
+.rv{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.rv button{font:600 .88rem var(--fb);background:var(--tint);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.rv button:hover{border-color:var(--red)}
+@media(max-width:760px){
+ .flow{flex-direction:column;gap:14px}.fs::after{right:50%;top:auto;bottom:-13px;margin:0 -7px 0 0;border:7px solid transparent;border-top:7px solid var(--red);border-bottom:0}
+ .flow.good .fs::after{border-top-color:var(--ok)}
+ .flow.s8 .fs{flex:1 1 calc(50% - 8px)}.flow.s8{flex-direction:row}.flow.s8 .fs::after{display:none}
+ .dec{grid-template-columns:1fr}.dec>.fs::after{right:50%;top:auto;bottom:-13px;margin:0 -7px 0 0;border:7px solid transparent;border-top:7px solid var(--red);border-bottom:0}
+ .cv{grid-template-columns:1fr}.cv .ar{transform:rotate(90deg)}
+ .cmp{grid-template-columns:1fr}.ring{grid-template-columns:1fr;justify-items:center}
+ .tl{grid-template-columns:1fr 1fr}.tl div{border-radius:8px!important}
+ .hb{grid-template-columns:1fr}.tp{grid-template-columns:1fr 44px}.tp>span:first-child{grid-column:1/-1}
+ .gt{grid-template-columns:34px 1fr}
+}
+
+</style>
+</head>
+<body>
+<header class="mast"><div class="mast-in">
+  <div class="wm" aria-label="nexus hdc UK Ltd">nexus<i>|</i>hdc<span>UK Ltd</span></div>
+  <div class="mast-t">Staff training programme &middot; Complaints in Practice</div>
+  <div class="prog"><span class="who" id="who"></span><span id="pt">0 of 11</span><div class="bar"><b id="pb"></b></div></div>
+</div></header>
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Course modules"></nav>
+  <main id="main"></main>
+</div>
+<footer class="foot"><div class="foot-in"><div class="wm">nexus<i>|</i>hdc<span>UK Ltd</span></div><span>Staff training programme</span><span>support@nexus-hdc.com</span><span>01279 358 400</span><span>www.hd-clinical.com</span></div></footer>
+
+<script>
+/* ---------- helpers ---------- */
+const $=(s,e=document)=>e.querySelector(s);
+const $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const IC={
+ home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
+ chart:'<path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/>',
+ users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.7 4 5"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21h15"/>',
+ route:'<circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h6a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h6"/>',
+ flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ ticket:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ ladder:'<path d="M8 3v18M16 3v18M8 8h8M8 13h8M8 18h8"/>',
+ lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
+ loop:'<path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/>',
+ award:'<circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ check:'<path d="m5 12 5 5 9-10"/>',
+ clip:'<path d="M21 12l-8.5 8.5a5 5 0 0 1-7-7L14 5a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 8"/>'
+};
+const ico=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
+const SAVE='nx10002-course-v2';
+let S={done:{},q:{},sc:{},name:'',fin:null,cur:0};
+try{const r=localStorage.getItem(SAVE);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}};
+/* ---------- who is taking the course ---------- */
+const REPORT_TO='lindsay.kuzu@nexus-hdc.com';
+const cap=w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();
+const validEmail=e=>/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(e||'');
+const nameFromEmail=e=>String(e||'').split('@')[0].split('+')[0].split(/[._\-\s]+/).filter(x=>x&&!/^\d+$/.test(x)).map(cap).join(' ');
+function urlEmail(){
+ let srcs=[];try{srcs.push(location.search,location.hash,document.referrer.split('?')[1]||'',window.name||'')}catch(e){}
+ for(const t of srcs){const m=/(?:^|[?&#\/])(?:email|e|mail|user|upn|loginhint|login_hint)=([^&#]*)/i.exec(String(t));
+  if(m){let v=m[1];try{v=decodeURIComponent(v)}catch(e){}v=v.replace(/\s/g,'+').trim().toLowerCase();if(validEmail(v))return v}}
+ return null}
+function setIdentity(email,keepProgress){
+ email=email.trim().toLowerCase();
+ if(S.email&&S.email!==email&&!keepProgress){S=Object.assign({done:{},q:{},sc:{},name:'',fin:null,cur:0,rec:null})}
+ S.email=email;S.name=nameFromEmail(email);save();paintWho()}
+function paintWho(){const w=document.getElementById('who');if(w)w.textContent=S.name||''}
+(function(){const u=urlEmail();if(u&&S.email!==u)setIdentity(u)})();
+(async()=>{if(S.email||!window.claude||!claude.use)return;try{const us=await claude.use('user');if(!us)return;const me=await us.me();if(me&&validEmail(me.email)){setIdentity(me.email,true);if(window.show&&document.getElementById('main'))show(S.cur||0,true)}}catch(e){}})();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const callout=(t,b)=>`<div class="callout"><b class="t">${t}</b><p>${b}</p></div>`;
+
+/* ---------- question banks ---------- */
+const QZ={
+ m1:[
+  {q:'Why do Trusts ask how we handle complaints and incidents in DPIAs and supplier questionnaires?',o:['It is only a paperwork exercise','They are the controller, so they must be sure their supplier can spot, handle and report problems','Only because ISO says so','Only if they have already had a problem with us'],a:1,w:'The Trust stays responsible for its patients’ data and for safe care. Our complaints and incident handling is the evidence that we will tell them, quickly and properly, when something goes wrong.'},
+  {q:'What made the March 2025 ICO fine of £3.07m on Advanced Computer Software Group notable?',o:['It was the largest GDPR fine ever','It was the first UK GDPR fine against a data processor','It was issued to an NHS Trust','It was for a late complaint reply'],a:1,w:'The ICO showed that processors, not just controllers, are directly accountable. We are a processor.'}],
+ m2:[
+  {q:'A Trust admin emails asking us to delete a patient record from Solus today. What is the right first step?',o:['Delete it in the Solus screen and confirm','Confirm the sender is an authorised Trust contact (call-back), log it as a controller instruction and route it','Refuse, as we cannot delete data','Ignore it until the Trust phones'],a:1,w:'The Trust is the controller and decides. We act on documented, verified instructions. Deleting in the screen only hides the record; permanent deletion needs a database script on the Trust’s instruction.'},
+  {q:'A personal data breach affects Trust data we hold. Who tells whom, and when?',o:['We tell the ICO within 72 hours','We tell the Trust without undue delay; the Trust decides on ICO reporting (72 hours)','We tell patients directly','Nobody, unless the Trust asks'],a:1,w:'UK GDPR Art 33(2): the processor notifies the controller without undue delay. The controller carries the 72-hour ICO duty where reporting is required.'}],
+ m3:[
+  {q:'A complaint shows the same fault keeps recurring. Which ISO 9001 clause expects us to find the cause and stop it happening again?',o:['8.2.1','9.1.2','10.2','7.5'],a:2,w:'10.2 is nonconformity and corrective action: react, find the root cause, correct it and check it worked.'},
+  {q:'What is the NIS 2 24-hour / 72-hour clock to us?',o:['A legal duty that applies to the company','An internal benchmark only; the NIS Regulations do not apply to the company','A Cyber Essentials requirement','An MHRA rule'],a:1,w:'We use it as a good-practice yardstick for urgency. The legal clocks that bind us are the UK GDPR and UK MDR ones.'}],
+ m4:[
+  {q:'A customer writes: “This is the third time the light has failed. Really disappointed.” Is it a complaint?',o:['No, they did not use the word complaint','Yes, it is dissatisfaction where a response is expected, so log it','Only if they ask twice','Only if a manager says so'],a:1,w:'The customer does not have to say “complaint”. When in doubt, log it and acknowledge it.'},
+  {q:'A P3 complaint arrives on Monday at 10:00. What is the latest acknowledgement time?',o:['Within one hour','End of Tuesday (one working day)','Friday','When the investigation finishes'],a:1,w:'Every priority is acknowledged within one working day (P1 the same working day). The acknowledgement carries the reference, the owner and the next update date.'}],
+ m5:[
+  {q:'A minor complaint where the only “yes” is the security flag. Which priority?',o:['P4','P3','P2','P1'],a:3,w:'Any one flag (patient safety, personal data or security) makes it P1.'},
+  {q:'You are not sure whether personal data is involved. What do you do?',o:['Treat it as no until proven otherwise','Treat it as yes and ask the Helpdesk Lead','Wait for the customer to confirm','Ask the customer to send the data so you can check'],a:1,w:'When unsure, flag it. Nobody downgrades a flag alone.'}],
+ m6:[
+  {q:'A Zendesk ticket has an attachment showing a patient name. Where do you write about it?',o:['In a public reply to the customer, quoting the name','In an internal note, without repeating the name','In a new ticket with the screenshot attached','In the team chat'],a:1,w:'Keep identifiers out of replies, notes, chats and forwards. Refer to the hospital number only, and use internal notes for the handling.'},
+  {q:'Which is the best way to close a complaint call?',o:['Thank them and hang up','Read back the facts, give the reference, say who will call and when, and confirm in writing the same day','Ask them to email everything again','Promise a fix'],a:1,w:'A read-back checks you heard it right. A named owner and a date build confidence. The written follow-up is our record.'}],
+ m7:[
+  {q:'In Solus support, what identifier do we ask a Trust for?',o:['NHS number','Patient full name and date of birth','Hospital number','Whichever is quicker'],a:2,w:'A hospital number is enough. As a processor we can propose, not demand, NHS numbers; they are only for exceptional circumstances and the Trust need not provide them.'},
+  {q:'A Trust user deletes a patient in the Solus screen and asks if the data is gone. Your answer?',o:['Yes, it is permanently deleted','No. Delete in the screen only hides it; permanent deletion needs a database script on Trust instruction','Yes, after 30 days','We cannot say'],a:1,w:'Be exact. Telling a controller data is gone when it is only hidden is a compliance risk for them and for us.'}],
+ m8:[
+  {q:'What is the escalation order for an unresolved complaint?',o:['Helpdesk → CEO','Helpdesk → Account Manager → Commercial Manager → CEO','Helpdesk → Commercial Manager → Account Manager → CEO','Account Manager → Helpdesk → CEO'],a:1,w:'Four levels, ten working days at each.'},
+  {q:'A P1 patient-safety complaint arrives on day 1. Do you wait ten working days at Level 1 before involving anyone senior?',o:['Yes, follow the ladder','No. P1 safety, data and security routes run in parallel, immediately','Only if the customer asks','Only for hardware'],a:1,w:'The ladder is for unresolved complaints. P1 routes are never delayed by it.'}],
+ m10:[
+  {q:'What makes a complaint properly closed?',o:['The ticket status says Solved','The outcome is recorded and communicated, the root cause is logged, and a corrective action is raised if needed','The customer stops replying','Thirty days pass'],a:1,w:'Closure is a record you could show an auditor or a Trust DPO: what happened, why, what we did, what changes.'},
+  {q:'Six tickets this month are about the same install step. What do you do?',o:['Answer each one as it comes','Raise it through the corrective action route so the cause is fixed','Wait for a seventh','Tell customers to read the guide'],a:1,w:'Trends are the real value of a complaints system (ISO 9001 9.1.3 and 10.2). One agent noticing a pattern can save every customer the same problem.'}]
+};
+const TOPICS=[{n:'Customer care',m:[1,6,9]},{n:'Process and closing',m:[4,10]},{n:'Triage and escalation',m:[5,8]},{n:'Patient data and confidentiality',m:[7,2]}];
+const FINT=[0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3];
+const FIN=[{"q": "A customer emails: “That is the third time this month the PacePort has dropped off the network. We are losing confidence in it.” Which first reply meets our standard?", "o": ["Thank you for contacting nexus|hdc support. Your message has been received and a member of the team will review it and respond as soon as they are able.", "I am sorry it has dropped off three times. This is logged as a complaint, reference NX-2041, and I own it. You will hear from me by 4pm on Thursday.", "I am sorry about the disruption. Please send the logs from all three occasions, and we will come back to you once we have had a chance to review them.", "I have passed this to your Account Manager, who is better placed to discuss your confidence in the product and will be in touch with you shortly."], "a": 1, "w": "A good acknowledgement names it as a complaint and gives the reference, a named owner and a time for the next update. The holding reply gives none of those, asking for logs first makes the customer do the work, and passing it on before logging it skips the owner and the clock."}, {"q": "A caller says nobody rang back. The record shows we did try, once, on Tuesday, to an old number. What do you say?", "o": ["Our notes show we did try to call you on Tuesday, so I am afraid the missed call was not on our side. How can I help now?", "I am sorry for the confusion. I will make a note of this and ask the team to try your number again as soon as someone is free.", "I am sorry. We rang an old number on Tuesday, which is our mistake. I will own this now and ring you by 2pm today. Is this the right number?", "I am sorry you did not hear from us. Could I take your details again, so that I can raise a fresh ticket and get it moving?"], "a": 2, "w": "Own the lapse, say what actually went wrong, fix the cause (confirm the number) and give a time you control. Defending our record loses the customer, a vague promise gives no date, and a fresh ticket makes them repeat themselves and splits the history."}, {"q": "A customer says: “I am not making a complaint, but the update took us offline for an hour and I am not happy.” What do you do?", "o": ["Treat it as feedback only, because they said it is not a complaint, and pass it to the product team.", "Ask them to confirm in writing that they want to raise a formal complaint before you log anything.", "Log it as a complaint, because it is dissatisfaction where a response is expected, and acknowledge it within one working day.", "Log it as a complaint, but wait for the engineering view before you acknowledge it, so that the first reply to the customer is complete and accurate."], "a": 2, "w": "The definition is dissatisfaction where a response is expected, explicitly or implicitly. The word “complaint” is not needed and a formal request is not required. Acknowledgement never waits for the investigation, because the clock starts when we hear it."}, {"q": "A customer chases for the third time about a delayed part. Which reply starts best?", "o": ["Thank you for your patience. We are still looking into this and will let you know as soon as there is any news to share.", "I understand your frustration. I have asked the team to prioritise this and will let you know as soon as I have an update for you, which I expect soon.", "I am sorry for the delay. Could you remind me of the details of your original request, so that I can find the right ticket?", "I am sorry you have had to chase. I have read the history: the part was ordered on the 12th and is due on Friday. I will confirm by phone at 11am."], "a": 3, "w": "Own the lapse, show you have read the history, give the real position and a next time. Thanking them for patience and promising “news” give no date, and asking them to repeat their request tells them nobody has read the ticket."}, {"q": "You do not yet know the cause of a fault. The customer asks when it will be fixed. What do you say?", "o": ["Our target is ten working days for a final response, so you should have an answer by the fourteenth.", "I do not have a fix date yet. I will update you by 3pm tomorrow whatever the position, and tell you what we have found.", "It should be sorted shortly. An engineer is looking at it now and we are doing everything we can to resolve it for you as quickly as possible.", "I cannot give you a date until the investigation is complete, but we will be in touch once we know more."], "a": 1, "w": "Promise what you control: the next update. Quoting a target as a fix date, or saying “shortly”, sets an expectation we may not meet, and “we will be in touch” gives the customer nothing to hold us to."}, {"q": "An invoice complaint arrives at the Helpdesk. It belongs with the Account Manager. How do you handle it?", "o": ["Forward it to the Account Manager, as invoices are their area, and tell the customer to expect a call from them in the next day or so.", "Log it, ask the Account Manager to accept it, and stay the owner until they confirm. Then tell the customer who has it and when they will hear.", "Give the customer the Account Manager’s contact details so they can raise it directly with the right person.", "Log it in the Account Manager’s queue and let them pick it up, as they know what is needed for invoices."], "a": 1, "w": "The customer should never be passed around. We own it until a named person has accepted it, and the customer is told who has it and when they will hear. Forwarding, redirecting or leaving it in a queue all leave a gap where nobody owns it."}, {"q": "An investigation shows our configuration change caused an outage. The customer is still angry. What should the final response contain?", "o": ["An apology, the outcome, and a goodwill credit to show how much we value their business, plus a link to our satisfaction survey.", "A confirmation that the complaint is now closed, an apology, and the full engineering notes so they can see exactly what happened.", "An apology, what we found in plain words, what we have changed, and how to take it further if they are still unhappy.", "The outcome and the fix, with a note that we hope this resolves the matter and that they can contact support with any further issues."], "a": 2, "w": "Findings, action, next steps and the route onwards (ISO 10002, clause 7.8). We never promise credits, because the discretionary limit is not set and offers are not ours to make, and internal engineering notes do not belong in a customer reply."}, {"q": "A complaint was closed within every target, but the customer then scores the handling 2 out of 5 and adds a comment. What do you do?", "o": ["Nothing. Every target was met, so the process worked and the score is the customer’s opinion.", "Record the comment, tell the Helpdesk Lead so it feeds the trend review, and consider calling the customer.", "Re-open the complaint and send the final response again, in case the customer missed something.", "Mark the score as an outlier so it does not distort the satisfaction figures that are reported to management review each quarter."], "a": 1, "w": "Satisfaction with the handling tells us whether the process works for customers, not only for us (ISO 10002 clause 8, ISO 9001 9.1.2). A low score is data to learn from, never something to remove or answer with a repeat."}, {"q": "A Trust manager says: “If this happens again we will review other suppliers.” What do you do?", "o": ["Escalate immediately to the CEO, because the contract is now at risk and the CEO needs to hear it first.", "Reassure them that it will not happen again, and note on the ticket that the customer was told so.", "Log it as a complaint, own it, give a real next-update time, and make the Helpdesk Lead aware of the account risk.", "Offer a call with the Commercial Manager at once, to reassure them that their business is a priority for us."], "a": 2, "w": "Take it seriously without skipping the route. Honest ownership, a real date and visibility keep the account. The ladder still applies, and promising it will never happen again is a promise we cannot keep."}, {"q": "An acknowledgement goes out within one working day. Which version meets the standard we set ourselves?", "o": ["An apology, confirmation it is being looked at, and the date we expect to have it resolved.", "The reference, a named owner, and the time the customer will next hear from us.", "The reference, a short summary of the likely cause, and a promise that it will be fixed.", "An apology, a link to our complaints policy, and the shared support mailbox for any follow-up."], "a": 1, "w": "Reference, owner, next update time. A promised resolution date or a promised fix is a commitment we cannot yet keep, and a policy link and mailbox leave the customer without a person or a time."}, {"q": "A complaint arrives in Help Scout, which we still use for some customers. What do you do?", "o": ["Handle it there, since that is where the customer wrote to us, and note it in Zendesk at the end of the month for the monthly report.", "Log it in Zendesk and link it to the Help Scout conversation, so there is one record, one reference and one clock.", "Ask the customer to resend it through Zendesk so it can be handled in the right system.", "Handle it in Help Scout, then copy the outcome into Zendesk once the complaint has been closed."], "a": 1, "w": "Complaints from Help Scout are logged in Zendesk and linked, so there is one record, reference and clock. Making the customer resend it, or recording it after closing, leaves no clock running while it is open."}, {"q": "When can you close a complaint in Zendesk?", "o": ["As soon as the final response has been sent, because the customer now has our decision and the matter can be treated as concluded.", "When the outcome is recorded and told to the customer, satisfaction has been asked for, and the root cause is logged.", "After twenty working days without a reply from the customer, because it is then treated as resolved.", "When the engineer marks the repair as complete, because the problem is then fixed."], "a": 1, "w": "Close only when the record is complete: outcome recorded and communicated, satisfaction asked for, root cause logged (ISO 10002 7.9, ISO 9001 9.1.2). Sending the response or fixing the fault is not the same as closing the loop."}, {"q": "Three complaints this month trace back to the same firmware update. What should happen beyond answering each customer?", "o": ["Close each one as it is answered, since each customer’s problem has been dealt with.", "Raise a corrective action (ISMS-CAR-001) for the shared cause and report the trend to management review.", "Send all three customers the same update, so that they are given a consistent explanation.", "Ask the Trust to hold off updating until the next release has been tested and is confirmed stable."], "a": 1, "w": "If the cause is ours and could recur, raise a corrective action (ISO 9001 10.2) and feed the trend to management review (ISO 9001 9.1.3, ISO 10002 clause 8). Closing each one alone leaves the cause in place."}, {"q": "A customer reports that someone outside their department may have used a shared device login. What is the right triage?", "o": ["P3. Note it on the ticket and check with the customer next week whether anything else happened.", "P2. Ask the customer for evidence of the use first, then decide whether it needs to be treated as a security incident or not.", "P1, because it is a security flag. Acknowledge today, log it in ISMS-IR-002 and tell the CSO and the IT Manager now.", "P1, but wait for the Trust to confirm that the login was misused before telling the CSO and the IT Manager."], "a": 2, "w": "Any flag is P1, and not sure means yes. The security route starts at once, in parallel with the ladder, and we never wait for the customer to prove it before we tell the people who can act."}, {"q": "A Priority 2 complaint arrives on Monday morning. Which targets apply, in working days?", "o": ["Acknowledge the same day, first reply in 2, final response in 10.", "Acknowledge in 1, first reply in 3, final response in 10.", "Acknowledge in 1, first reply in 5, final response in 20.", "Acknowledge in 1, first reply not required, final response in 20."], "a": 1, "w": "P1: same day / 2 / 10. P2: 1 / 3 / 10. P3: 1 / 5 / 20. P4: 1 / not required / 20. Every priority is acknowledged within one working day, and only P1 is the same day."}, {"q": "A P3 complaint is still unresolved at the end of working day 10. What happens?", "o": ["The Helpdesk Lead extends the deadline by another ten working days, as the customer has not yet complained again.", "It moves to the Account Manager with a full hand-over, and the customer is told who now owns it.", "It moves to the Commercial Manager, because anything unresolved after ten days is treated as a commercial risk.", "It stays with the Helpdesk and is marked amber, then reviewed again at day twenty when the final target falls due."], "a": 1, "w": "Ten working days at each level, then a clean hand-over to the next: Helpdesk, Account Manager, Commercial Manager, CEO. The customer is told who now owns it, and nothing is silently extended or skipped."}, {"q": "A complaint says a device may have contributed to a delayed procedure. Alongside the normal ladder, who must be told now?", "o": ["The Account Manager and the CEO, because a safety concern at a customer needs senior attention.", "The Helpdesk Lead and the PRRC, who decides whether it is reportable and starts the MHRA clocks.", "The DPO and the Trust, because anything affecting a patient is also a personal data matter.", "The CSO and the IT Manager, because a device problem may be a vulnerability that needs reviewing."], "a": 1, "w": "A patient safety flag starts the safety route in parallel: Helpdesk Lead and PRRC. The PRRC owns reportability and the UK MDR Part 4A clocks of 2, 10 and 15 calendar days run from when we became aware."}, {"q": "A Trust user emails a screenshot showing a patient’s name and date of birth, asking why an image would not save. What do you do?", "o": ["Reply quoting the name and date of birth, so the Trust user can confirm you have found the right patient and the right image.", "Delete the email and ask them to send the screenshot again without any patient details showing in it.", "Do not repeat it. Ask for the hospital number only, record the handling in an internal note, and tell the Helpdesk Lead.", "Forward the screenshot to the engineer so the fault can be diagnosed from exactly what the user can see."], "a": 2, "w": "Keep identifiers out of replies and forwards, ask for hospital number only, record the handling internally, and tell the Helpdesk Lead. Deleting the email silently hides it from the people who need to know, and the Trust is the controller."}, {"q": "A patient phones and asks you to delete a scan from their endoscopy record. What do you do?", "o": ["Delete it through the Solus screen, since the patient has the right to ask and it is quick to do.", "Ask for the patient’s details to check the record exists, then pass the request to the Trust to decide.", "Do not act on it or discuss the record. Point them to the Trust, which is the controller, and tell the Helpdesk Lead.", "Ask for proof of identity, and once it is confirmed, delete the scan and tell the Trust that it has been done."], "a": 2, "w": "We are the processor, so we do not answer patients about their own records. The Trust decides and instructs us in writing. Deleting in the Solus screen only hides data, and confirming whose record it is would itself disclose it."}, {"q": "You notice that a reply sent last week included a patient’s name. What do you do?", "o": ["Wait to see whether the Trust notices, since the reply was only seen by their own staff.", "Tell the Helpdesk Lead and the DPO today, record it, and let the Trust know without undue delay.", "Tell the ICO yourself within 72 hours, because we sent the data and so the clock is ours.", "Delete the message from the ticket so the name cannot be seen again, and make a note that it was removed."], "a": 1, "w": "As processor we tell the controller without undue delay (UK GDPR Art 33(2)). The Trust decides whether the ICO must be told, within 72 hours where required. Deleting the evidence or staying quiet makes it worse."}];
+/* ---------- scenarios ---------- */
+const SC={
+ s1:{ch:'ticket',title:'Third failure, screenshot attached',sub:'Zendesk ticket',
+  mock:{k:'zd',from:'Priya Nair, Endoscopy Nurse Lead',org:'[Trust]',subj:'ImagePort light failed AGAIN, 3rd time this month',body:'The light on the ImagePort has gone out three times this month, twice in the middle of a list. I have attached a screenshot of the patient list for room 3 so you can see what we see. This is really not good enough.',att:'screenshot_room3.png (shows patient names and dates of birth)'},
+  steps:[
+   {q:'Which flag questions are “yes”?',o:[['None. It is a hardware fault.',0,'A light failing mid-list can delay care, and the screenshot shows patient names and dates of birth. Two flags.'],['Patient safety and personal data.',1,'Right. Failure mid-list is a safety question; the screenshot puts personal data in our system. Both flags, so P1.'],['Security only.',0,'Nothing suggests unauthorised access. Look again at the light failing mid-list and at the attachment.'],['Personal data only.',0,'Good catch on the screenshot, but a failure mid-list could also have delayed a patient’s care. When unsure, flag it.']]},
+   {q:'What priority, and what do you do first?',o:[['P3. It is a repeat hardware complaint.',0,'Any flag makes it P1.'],['P1. Acknowledge today, keep the screenshot out of any reply, record the handling in an internal note and tell the Helpdesk Lead.',1,'Correct. P1 acknowledgement the same working day, and the personal data is contained.'],['Delete the attachment and carry on quietly.',0,'The Trust is the controller and must be told. Quietly deleting evidence is the opposite of the standard.'],['Forward the screenshot to the engineer so they can see the room.',0,'Forwarding spreads the identifiers. Send the room and device details instead.']]},
+   {q:'Which reply is best?',o:[['“Thanks for the screenshot of Jane Whitfield’s list, we will look at it.”',0,'It repeats a patient name in a public reply.'],['“Thank you Priya. We are treating this as a complaint (ref NX-…) and as priority 1 because a failure mid-list matters. Please do not send screenshots showing patient details; a hospital number is all we need. Baker Tafader will contact you by 15:00 today.”',1,'It names the complaint, the priority, the owner and a time, and it gently fixes the data habit.'],['“Sorry for any inconvenience. We will look into it.”',0,'No reference, no owner, no date. This is the reply that produces the second chaser.']]}]},
+ s2:{ch:'mail',title:'Procedure postponed',sub:'Email',
+  mock:{k:'em',from:'Dr Alan Brooks, Clinical Engineering',to:'support@',subj:'Recording failed during colonoscopy, patient rebooked',body:'During a procedure this morning the system stopped recording for about 40 minutes. The consultant had to stop and the patient has been rebooked. We need to know what happened.'},
+  steps:[
+   {q:'Which flags apply?',o:[['None. It is an equipment fault.',0,'A procedure was stopped and a patient rebooked.'],['Patient safety, and ask whether recordings were lost (possible personal data flag).',1,'Right. Care was delayed. Lost recordings are also a data question.'],['Security only.',0,'No sign of that here.'],['Personal data only.',0,'Missing the obvious one: care was delayed.']]},
+   {q:'Who decides whether this is reportable to the MHRA?',o:[['You, from the email.',0,'Frontline staff gather the facts. They do not decide reportability.'],['The Helpdesk Lead.',0,'Close, but the decision sits with the PRRC.'],['The PRRC (Lindsay Kuzu), using the facts you pass on straight away.',1,'Yes. The 2, 10 and 15 day clocks run from when we become aware, so the time we became aware matters.'],['The Trust.',0,'The Trust reports its own side. The manufacturer duty is ours.']]},
+   {q:'What do you do today?',o:[['Wait for the investigation, then brief the PRRC.',0,'The clocks are already running.'],['Work up the ladder, waiting ten working days at each level.',0,'P1 routes are parallel. The ladder is for unresolved complaints.'],['Tell the Helpdesk Lead and PRRC now, acknowledge to the customer today, and record when we became aware.',1,'Exactly. Same-day acknowledgement, immediate internal escalation, time stamped.'],['Reply asking for the patient’s name and NHS number.',0,'Hospital number only, and only if really needed.']]}]},
+ s3:{ch:'phone',title:'“I want your CEO”',sub:'Phone call',
+  mock:{k:'ph',lines:[['Caller','This is the third time I have called about the port on ward 5 and nobody has rung me back. I want to speak to your CEO.']]},
+  steps:[
+   {q:'Your first move?',o:[['Transfer them to the CEO.',0,'It bypasses the process and is not a fair outcome for them or us.'],['Apologise for the experience, let them finish, and take the key facts.',1,'Listen first. People who feel heard calm down, and you need the facts anyway.'],['Tell them to put it in an email.',0,'This makes them repeat themselves.'],['Explain our complaints policy.',0,'Not yet. They need to be heard first.']]},
+   {q:'They repeat: “I want the CEO.” What do you say?',o:[['“Here is Mark’s direct number.”',0,'Not your decision, and not the route.'],['“I have logged this as a complaint with a reference. Baker, our Helpdesk Lead, owns it now. If it is not resolved it moves up through the Account Manager and Commercial Manager to the CEO on set timescales. If anything involves patient safety or data, senior people are told straight away.”',1,'Honest and specific. They know the route and the ownership.'],['“He is out of the office.”',0,'Do not make excuses you cannot back up.'],['“We will refund you.”',0,'You cannot promise outcomes.']]},
+   {q:'How do you end the call?',o:[['Thank them and hang up.',0,'No read-back, no date.'],['Read back the facts, give the reference, say who will call and when, and confirm in writing today.',1,'This is the record and the reassurance in one.'],['Ask them to email the details.',0,'You were given the details; write them down.']]}]},
+ s4:{ch:'mail',title:'“Please delete this patient”',sub:'Email, controller instruction',
+  mock:{k:'em',from:'Sam Okoye, Endoscopy Admin',to:'support@',subj:'Remove patient record RX-48213 today',body:'This patient has withdrawn consent. Please remove the record from Solus. Do it today and confirm.'},
+  steps:[
+   {q:'What do you do first?',o:[['Delete in the Solus screen and confirm.',0,'The screen only hides the record.'],['Tell them it is not possible.',0,'It is possible. It needs the right route.'],['Treat it as a controller instruction: verify the sender with a call-back to a known Trust contact, log it and route it to the team that can run the permanent deletion.',1,'We act on documented, verified instructions. The Trust is the controller; we do not take instructions from an unverified email.'],['Forward it to engineering as it is.',0,'Verify first and keep it in the ticket record.']]},
+   {q:'What must you tell Sam?',o:[['“Done.”',0,'It is not done.'],['“Deleting in the screen only hides a record. Permanent deletion needs a database script on your instruction. We will confirm the date once verified.”',1,'Exact wording protects them and us.'],['Nothing, the engineer will email.',0,'The customer needs an owner and a date today.']]}]},
+ s5:{ch:'ticket',title:'Day ten and still no answer',sub:'Zendesk ticket, chaser',
+  mock:{k:'zd',from:'Mo Hassan, Service Manager',org:'[Trust]',subj:'RE: Sync error, 10 working days with no resolution',body:'I raised this ten working days ago. We still have no resolution. Please explain what is happening. (Internal status: P3 complaint, day 10, Level 1, assigned to you.)'},
+  steps:[
+   {q:'What do you do?',o:[['“We are working on it.”',0,'That is what they already assume.'],['Check the record, own the delay, say exactly where it stands, escalate to the Account Manager (Level 2) with a full hand-over, and tell the customer who now owns it.',1,'Day ten is the limit at Level 1. Be honest and move it on cleanly.'],['Carry on quietly at Level 1.',0,'The ladder is a promise to the customer.'],['Close the ticket and open a new one.',0,'It resets the clock and hides the history.']]},
+   {q:'What goes in the hand-over?',o:[['“Customer chasing.”',0,'Too thin. The Account Manager would have to ask the customer to start again.'],['Timeline, what we tried, what the customer wants, repeat history, commitments made, next date.',1,'The Account Manager should never have to ask the customer to start again.'],['The whole mailbox export.',0,'Include only what is needed, and no identifiers.']]}]},
+ s6:{ch:'mail',title:'“Someone logged in as our admin”',sub:'Email, security',
+  mock:{k:'em',from:'Trust IT Service Desk',to:'support@',subj:'Unrecognised admin login at 03:12',body:'We received an alert that our Solus admin account was used at 03:12 from a location we do not recognise. It was not us.'},
+  steps:[
+   {q:'Which flags apply?',o:[['None. It is a Trust password issue.',0,'It is a possible unauthorised access to a system with patient data.'],['Security and personal data until proven otherwise.',1,'Unauthorised access to an admin account means patient data may have been exposed.'],['Patient safety only.',0,'Not on the facts so far.'],['Security only.',0,'Patient data may have been accessed too.']]},
+   {q:'Who do you tell and where is it logged?',o:[['Ask them to reset the password and close it.',0,'Resetting a password is advice, not the incident process.'],['Log it in the Security Breaches list (ISMS-IR-002), tell the CSO (AbedGraham), the IT Manager (Zoran Rajnic) and the DPO now.',1,'P1. The security route starts at once.'],['Wait until Monday.',0,'A security event starts the parallel route at once. A weekend eats into the Trust\u2019s 72-hour window.'],['Post it in the general chat.',0,'Keep it in the controlled route.']]},
+   {q:'What do we owe the Trust?',o:[['Nothing until our investigation is finished.',0,'The duty is to inform without undue delay.'],['Tell them without undue delay with the facts so far, and support their 72-hour decision on ICO reporting.',1,'We are the processor. They are the controller and decide on reporting.'],['Report to the ICO ourselves.',0,'It is the controller’s decision.'],['Tell the patients.',0,'Not our decision.']]}]},
+ s7:{ch:'phone',title:'The caller starts reading a patient name',sub:'Phone call, patient data',
+  mock:{k:'ph',lines:[['Caller','Let me read you the patient’s name and NHS number so you can find the case on your system.']]},
+  steps:[
+   {q:'What do you do?',o:[['Let them read it and type it into the ticket.',0,'It puts identifiers in our records.'],['Politely stop them before they say it and ask for the hospital number only.',1,'The easiest data breach to avoid is the one you stop before it starts.'],['Ask them to spell the surname.',0,'More identifiers.']]},
+   {q:'They have no hospital number to hand.',o:[['“Then read me the NHS number.”',0,'We cannot demand it.'],['Work from the device, room, time and error message. If that really cannot progress, take it to the Helpdesk Lead.',1,'In Solus support the NHS number is only for exceptional circumstances and the Trust need not provide it.'],['End the call.',0,'It does not help the customer.']]},
+   {q:'You have already written the name in your notes. What now?',o:[['Leave it, nobody will see it.',0,'It is a record.'],['Do not copy it anywhere, tell the Helpdesk Lead, follow the patient data SOP and log it. Repeats are raised with the Trust’s DPO, Caldicott Guardian or SIRO.',1,'Honest, contained, recorded.'],['Delete the note and say nothing.',0,'Silence is the issue. The Trust is the controller.']]}]},
+ s8:{ch:'mail',title:'Supplier review questionnaire',sub:'Email, retention',
+  mock:{k:'em',from:'[Trust] Procurement and DPO office',to:'support@',subj:'Annual supplier review: complaints and incident handling',body:'As part of our annual supplier review, please describe how you handle customer complaints and incidents, with evidence.'},
+  steps:[
+   {q:'Who should lead the reply?',o:[['You, from memory.',0,'The answer is going into a contract decision.'],['Pass it to the Account Manager and the Process Owner so the answer uses controlled documents.',1,'Right, and send a same-day acknowledgement.'],['Ignore it.',0,'A supplier review is a formal request from a customer. Ignoring it is itself a service failure.'],['Reply “we have ISO”.',0,'A bare claim is not evidence.']]},
+   {q:'Which is the strongest evidence?',o:[['A promise to do better.',0,'Promises are not evidence. Reviewers want records.'],['The policy and SOPs, complaints register trends, corrective action examples, satisfaction results, DSPT, ISO 9001 and 27001 status.',1,'A controlled system with records you can show.'],['A screenshot of a chat.',0,'A chat screenshot is uncontrolled and may carry identifiers. Use controlled records.'],['A list of patients we helped.',0,'Never share patient information. It would itself be a breach.']]},
+   {q:'Why does this matter commercially?',o:[['It does not.',0,'It does. Supplier reviews feed renewal and contract decisions.'],['Supplier reviews feed renewal decisions, and Trusts can suspend or end contracts.',1,'Your calm, well-evidenced answer keeps the account.'],['It only matters for ISO.',0,'It matters first for the customer.']]}]}
+};
+
+/* Seeded shuffle so correct answers are not always in the same place, stable across reloads */
+(function(){let s=20261202;const r=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296};
+ const perm=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ for(const k in QZ)QZ[k].forEach(q=>{const p=perm(q.o.length);const o=p.map(i=>q.o[i]);q.a=p.indexOf(q.a);q.o=o});
+ for(const k in SC)SC[k].steps.forEach(st=>{const p=perm(st.o.length);st.o=p.map(i=>st.o[i])});
+})();
+
+function certSVG(name,score,date){
+ const nm=(name||'Your name').replace(/[<>&"]/g,'');
+ const fs=Math.round(Math.min(42,430/(Math.max(nm.length,1)*0.6)));
+ const F='font-family="Arial,Helvetica,sans-serif"';
+ const P=['has successfully completed Complaints in Practice, nexus|hdc','training in ISO 10002:2018 complaints handling and customer care','for support staff, as data processor for NHS controllers.','Assessment score '+score+' out of 20.'];
+ return `<svg viewBox="0 0 800 566" role="img" aria-label="Certificate of completion, nexus|hdc"><rect width="800" height="566" fill="#1F2336"/>
+<rect width="250" height="566" fill="#B80F2E"/><polygon points="250,0 250,566 215,566" fill="#9d0c26"/>
+<circle cx="125" cy="215" r="88" fill="#fff"/><circle cx="125" cy="215" r="74" fill="none" stroke="#B80F2E" stroke-width="3"/>
+<text x="125" y="232" text-anchor="middle" ${F} font-size="64" font-weight="700" fill="#1F2336">${score}</text><text x="125" y="258" text-anchor="middle" ${F} font-size="15" fill="#5A6479">out of 20</text>
+<text x="125" y="345" text-anchor="middle" ${F} font-size="17" font-weight="700" letter-spacing="3" fill="#fff">PASSED</text><text x="125" y="368" text-anchor="middle" ${F} font-size="12" fill="#fff" opacity=".85">Pass mark 16</text>
+<text x="125" y="512" text-anchor="middle" ${F} font-size="12" fill="#fff" opacity=".85">${date}</text>
+<text x="300" y="70" ${F} font-size="26" font-weight="700" fill="#fff">nexus<tspan fill="#B80F2E">|</tspan>hdc<tspan font-size="14" font-weight="400" fill="#94A3B8" dx="5">UK Ltd</tspan></text>
+<text x="300" y="150" ${F} font-size="14" font-weight="700" letter-spacing="5" fill="#94A3B8">STAFF TRAINING PROGRAMME</text>
+<text x="300" y="196" ${F} font-size="37" font-weight="700" fill="#fff">Certificate of Completion</text>
+<text x="300" y="246" ${F} font-size="15" fill="#94A3B8">This is to certify that</text>
+<text x="300" y="302" ${F} font-size="${fs}" font-weight="700" fill="#fff">${nm}</text>
+<line x1="300" y1="318" x2="740" y2="318" stroke="#B80F2E" stroke-width="3"/>
+${P.map((l,i)=>`<text x="300" y="${350+i*22}" ${F} font-size="13.5" ${i===3?'font-weight="700"':''} fill="#E2E8F0">${l}</text>`).join('')}
+<line x1="300" y1="486" x2="500" y2="486" stroke="#94A3B8" stroke-width=".9"/><line x1="540" y1="486" x2="740" y2="486" stroke="#94A3B8" stroke-width=".9"/>
+<text x="400" y="506" text-anchor="middle" ${F} font-size="15" font-weight="700" fill="#fff">Lindsay Kuzu</text><text x="400" y="522" text-anchor="middle" ${F} font-size="11" fill="#94A3B8">Process Owner, Complaints Handling</text>
+<text x="640" y="506" text-anchor="middle" ${F} font-size="15" font-weight="700" fill="#fff">Mark Coull</text><text x="640" y="522" text-anchor="middle" ${F} font-size="11" fill="#94A3B8">Chief Executive Officer</text>
+<text x="525" y="552" text-anchor="middle" ${F} font-size="10" fill="#94A3B8">support@nexus-hdc.com  ·  01279 358 400  ·  www.hd-clinical.com</text></svg>`}
+/* ---------- components ---------- */
+const COMP={};
+COMP.quiz=(el,key)=>{
+ const qs=QZ[key];
+ const draw=()=>{
+  el.innerHTML=qs.map((x,qi)=>{
+   const st=S.q[key+qi]||{w:[],ok:false};
+   return `<div class="q"><div class="qt">${qi+1}. ${x.q}</div>`+x.o.map((o,oi)=>`<button class="opt ${st.ok&&oi===x.a?'ok':''} ${st.w.includes(oi)?'no':''}" data-q="${qi}" data-o="${oi}" ${st.ok||st.w.includes(oi)?'disabled':''}>${o}</button>`).join('')+
+   (st.ok?`<div class="fb ok"><b>Correct.</b> ${x.w}</div>`:st.w.length?`<div class="fb no">Not quite. Have another go.</div>`:'')+`</div>`}).join('');
+  const all=qs.every((x,qi)=>(S.q[key+qi]||{}).ok);
+  if(all&&!S.done[key]){S.done[key]=true;save();nav()}
+  el.insertAdjacentHTML('beforeend',all?`<p class="pill ok">Module check complete</p>`:'');
+ };
+ el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const qi=+b.dataset.q,oi=+b.dataset.o,k=key+qi;const st=S.q[k]||(S.q[k]={w:[],ok:false});
+  if(oi===qs[qi].a)st.ok=true;else st.w.push(oi);save();draw()};
+ draw();
+};
+COMP.tabs=(el,key)=>{
+ const T=TABS[key];
+ el.innerHTML=`<div class="tabs" role="tablist">${T.map((t,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}">${t.t}</button>`).join('')}</div>`+T.map((t,i)=>`<div class="panel" role="tabpanel" data-p="${i}" ${i?'hidden':''}>${t.h}</div>`).join('');
+ el.onclick=e=>{const b=e.target.closest('[role=tab]');if(!b)return;$$('[role=tab]',el).forEach(x=>x.setAttribute('aria-selected',x===b));$$('[data-p]',el).forEach(p=>p.hidden=p.dataset.p!==b.dataset.i)};
+};
+const mockHtml=m=>{
+ if(m.k==='zd')return `<div class="mock"><div class="mh">${ico('ticket')}<b>${m.subj}</b><span class="pill">Zendesk</span></div><div class="mb"><div><b>${m.from}</b> <span style="color:var(--muted)">${m.org}</span></div><p style="margin-top:8px">${m.body}</p>${m.att?`<span class="att">${ico('clip')} ${m.att}</span>`:''}</div></div>`;
+ if(m.k==='em')return `<div class="mock"><div class="mh">${ico('mail')}<b>${m.subj}</b><span class="pill">Email</span></div><div class="mb"><div style="color:var(--muted);font-size:.88rem">From: ${m.from}<br>To: ${m.to}</div><p style="margin-top:8px">${m.body}</p></div></div>`;
+ return `<div class="mock"><div class="mh">${ico('phone')}<b>Incoming call</b><span class="pill">Phone</span></div><div class="mb">${m.lines.map(l=>`<div class="bub"><small>${l[0]}</small>${l[1]}</div>`).join('')}</div></div>`;
+};
+COMP.lab=el=>{
+ let cur=null,step=0,first={};
+ const list=()=>{el.innerHTML=`<div class="slist">`+Object.entries(SC).map(([id,s])=>{const r=S.sc[id];return `<button class="sbtn" data-id="${id}"><span class="ic">${ico(s.ch)}</span><span><b>${s.title}</b><small>${s.sub}${r?` &middot; ${r.s}/${r.t} first time`:''}</small>${r?'<br><span class="pill ok">Played</span>':''}</span></button>`}).join('')+`</div>`};
+ const play=()=>{
+  const s=SC[cur],st=s.steps[step];const tries=first[step]||(first[step]={w:[],ok:false});
+  el.innerHTML=`<button class="btn ghost" data-back>&larr; All scenarios</button><div class="sec"><h3>${s.title}</h3><span class="pill">${s.sub}</span></div>${mockHtml(s.mock)}
+  <div class="q"><div class="qt">Step ${step+1} of ${s.steps.length}: ${st.q}</div>`+st.o.map((o,i)=>`<button class="opt ${tries.ok&&o[1]?'ok':''} ${tries.w.includes(i)?'no':''}" data-o="${i}" ${tries.ok||tries.w.includes(i)?'disabled':''}>${o[0]}</button>`).join('')+
+  tries.w.map(i=>`<div class="fb no">${st.o[i][2]}</div>`).join('')+(tries.ok?`<div class="fb ok">${st.o.find(o=>o[1])[2]}</div><div style="margin-top:10px"><button class="btn red" data-next>${step<s.steps.length-1?'Next step':'Finish scenario'}</button></div>`:'')+`</div>`;
+ };
+ const end=()=>{const s=SC[cur];const got=s.steps.filter((_,i)=>first[i].w.length===0).length;S.sc[cur]={s:got,t:s.steps.length};
+  if(Object.keys(SC).every(k=>S.sc[k])&&!S.done.m9){S.done.m9=true;nav()}save();
+  el.innerHTML=`<div class="panel"><h3>${s.title}: complete</h3><p>You got ${got} of ${s.steps.length} steps right first time.</p><button class="btn" data-back>Back to all scenarios</button></div>`};
+ el.onclick=e=>{
+  if(e.target.closest('[data-back]')){cur=null;list();return}
+  const sb=e.target.closest('.sbtn');if(sb){cur=sb.dataset.id;step=0;first={};play();el.scrollIntoView({block:'start'});return}
+  const ob=e.target.closest('.opt');if(ob&&cur){const i=+ob.dataset.o,t=first[step]||(first[step]={w:[],ok:false});if(SC[cur].steps[step].o[i][1])t.ok=true;else t.w.push(i);play();return}
+  if(e.target.closest('[data-next]')){if(step<SC[cur].steps.length-1){step++;play()}else end()}};
+ list();
+};
+COMP.sorter=el=>{
+ const items=[
+  ['Whether a patient’s record is kept or deleted','T','The Trust is the controller. We act on its verified instruction.'],
+  ['How we secure our servers and staff devices','U','We choose and run our own security controls (ISO 27001, Cyber Essentials), meeting what the contract and Art 32 require.'],
+  ['Who at the Trust is allowed to use Solus','T','The Trust decides its users. We help administer on its instruction.'],
+  ['Telling the Trust about a breach affecting its data','U','Our duty, without undue delay (Art 33(2)).'],
+  ['Telling the ICO about a breach, where required','T','The controller decides and reports within 72 hours where required.'],
+  ['Replying to a patient who writes to us directly','T','We pass it to the Trust. We do not answer patients about their records.'],
+  ['Deciding whether a device incident is reportable to the MHRA','U','The manufacturer duty is ours. The PRRC decides, not the helpdesk.'],
+  ['Using a new sub-processor on Trust data','B','We propose. The Trust must authorise or be notified under the contract.']];
+ const L={T:'Trust decides',U:'We decide',B:'Both'};
+ const draw=()=>{el.innerHTML=`<div class="sort">`+items.map((x,i)=>{const g=(S.sortTmp||{})[i];return `<div class="sortrow"><div>${x[0]}</div><div class="ch">${Object.keys(L).map(k=>`<button data-i="${i}" data-k="${k}" class="${g===k?(k===x[1]?'ok':'no'):''}">${L[k]}</button>`).join('')}</div>${g?`<div class="why">${g===x[1]?'Yes. ':'Not quite. Answer: '+L[x[1]]+'. '}${x[2]}</div>`:''}</div>`}).join('')+`</div>`};
+ el.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;(S.sortTmp=S.sortTmp||{})[b.dataset.i]=b.dataset.k;draw()};
+ draw();
+};
+COMP.evid=el=>{
+ const T=[
+  ['DPIA','Asks how we detect, handle and report incidents and breaches, and how fast we tell the Trust.','Policy, SOPs for incidents, the Security Breaches register, the “without undue delay” commitment, and examples of closed incidents.'],
+  ['Supplier questionnaire','Asks for your complaints process, targets, escalation route and evidence you follow it.','Complaints policy and manual, priority targets, escalation ladder, register extracts and satisfaction results.'],
+  ['DSPT','Asks about incident reporting and staff training. We hold 8HD60 “Standards Exceeded”.','Training records (this course), procedures, evidence the process works.'],
+  ['DTAC','Covers clinical safety, data protection and technical security.','DCB0129 clinical risk file, incident and complaint feed into the hazard log, security evidence.'],
+  ['Renewal or review','Asks what the service has really been like. Repeat problems, slow answers and unanswered chasers are remembered.','Complaint trends, closure times, satisfaction scores, corrective actions that fixed things.']];
+ el.innerHTML=`<div class="tabs" role="tablist">${T.map((t,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}">${t[0]}</button>`).join('')}</div><div class="two" id="ev"></div>`;
+ const show=i=>{$('#ev',el).innerHTML=`<div class="card"><h4>What the Trust asks</h4><p>${T[i][1]}</p></div><div class="card"><h4>What our complaints system gives us to show</h4><p>${T[i][2]}</p></div>`;$$('[role=tab]',el).forEach((b,j)=>b.setAttribute('aria-selected',i===j))};
+ el.onclick=e=>{const b=e.target.closest('[role=tab]');if(b)show(+b.dataset.i)};show(0);
+};
+COMP.matrix=el=>{
+ const cols=['ISO 10002','ISO 9001','ISO 27001','UK GDPR','UK MDR / MHRA','DCB0129','ISO 13485','NIS 2 benchmark','Cyber Ess.'];
+ const rows=[
+  ['Patient name on a screenshot',[2,2,2,2,0,0,2,0,0]],
+  ['Device failed during a procedure',[2,2,0,1,2,2,2,0,0]],
+  ['Slow reply, customer unhappy',[2,2,0,0,0,0,2,0,0]],
+  ['Unrecognised admin login',[2,2,2,2,0,1,2,2,2]],
+  ['Patient data deleted by mistake',[2,2,2,2,1,1,2,1,0]]];
+ el.innerHTML=`<div class="scroll"><table class="mx"><thead><tr><th>Everyday event</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td>${r[1].map(v=>`<td class="m${v}">${v===2?'●':v===1?'◐':'·'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p style="font-size:.88rem;color:var(--muted);margin-top:6px"><span class="m2">●</span> applies &nbsp; <span class="m1">◐</span> may apply, depending on the facts &nbsp; <span class="m0">·</span> not directly</p>`;
+};
+COMP.triage=el=>{
+ const F=[['safety','Patient safety','Could this have harmed or delayed a patient’s care, or could it if it happened again?'],['data','Personal data','Is personal data seen, lost, sent to the wrong place, exposed, or sitting where it should not be? This includes data a Trust sent us.'],['sec','Security','Any sign of unauthorised access, lost credentials, malware, an exposed system or a weakness?']];
+ const T={P1:['Same working day','2 working days','10 working days (or the regulatory clock)'],P2:['1 working day','3 working days','10 working days'],P3:['1 working day','5 working days','20 working days'],P4:['1 working day','Not required','20 working days']};
+ const sevD={P2:'Serious service impact, no flag',P3:'Ordinary complaint',P4:'Minor, low impact'};
+ el.innerHTML=`<div class="two"><div>${F.map(f=>`<label class="tg"><input type="checkbox" data-f="${f[0]}"><span><b>${f[1]}</b><br><span style="font-size:.9rem;color:var(--muted)">${f[2]}</span></span></label>`).join('')}
+ <div class="fld"><label for="sev">If no flag, how serious is it?</label><select id="sev">${Object.entries(sevD).map(([k,v])=>`<option value="${k}" ${k==='P3'?'selected':''}>${k}: ${v}</option>`).join('')}</select></div></div><div id="tres"></div></div>`;
+ const calc=()=>{const fl=$$('[data-f]',el).filter(x=>x.checked).map(x=>x.dataset.f);const p=fl.length?'P1':$('#sev',el).value;const t=T[p];
+  const route=[];if(fl.includes('safety'))route.push('Helpdesk Lead and PRRC now (MHRA clocks 2/10/15 days)');if(fl.includes('data'))route.push('DPO now; Trust (controller) told without undue delay');if(fl.includes('sec'))route.push('CSO and IT Manager now; log in ISMS-IR-002');
+  $('#tres',el).innerHTML=`<div class="res ${p.toLowerCase()}"><h3>${p}</h3><p style="margin:4px 0 0;color:#fff">${fl.length?'Flagged: any flag makes it P1.':'No flag raised.'}</p></div><div class="scroll" style="margin-top:10px"><table style="min-width:0"><tr><th>Acknowledge</th><th>First reply</th><th>Final response</th></tr><tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td></tr></table></div>${route.length?`<h4 style="margin-top:12px">Start in parallel</h4><ul class="t">${route.map(r=>`<li>${r}</li>`).join('')}</ul>`:''}`};
+ el.onchange=calc;calc();
+};
+const BH=['2026-12-25','2026-12-28','2027-01-01','2027-03-26','2027-03-29','2027-05-03','2027-05-31','2027-08-30'];
+COMP.clock=el=>{
+ const iso=d=>d.toISOString().slice(0,10);
+ const add=(d,n)=>{d=new Date(d);while(n>0){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w&&w<6&&!BH.includes(iso(d)))n--}return d};
+ const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+ const D={P1:[0,2,10],P2:[1,3,10],P3:[1,5,20],P4:[1,null,20]};
+ const today=new Date().toISOString().slice(0,10);
+ el.innerHTML=`<div class="row"><div class="fld"><label for="cd">Complaint received</label><input type="date" id="cd" value="${today}"></div><div class="fld"><label for="cp">Priority</label><select id="cp">${Object.keys(D).map(k=>`<option ${k==='P3'?'selected':''}>${k}</option>`).join('')}</select></div></div><div id="cout" style="margin-top:12px"></div><p style="font-size:.85rem;color:var(--muted)">Working days skip weekends and England &amp; Wales bank holidays to the end of 2027. Regulatory clocks (MHRA, UK GDPR) are separate and run in calendar days from when we become aware.</p>`;
+ const go=()=>{const v=$('#cd',el).value;if(!v)return;let s=new Date(v+'T00:00:00Z');const dd=D[$('#cp',el).value];
+  $('#cout',el).innerHTML=`<div class="scroll"><table><tr><th>Milestone</th><th>Latest date</th></tr><tr><td>Acknowledge</td><td>${dd[0]===0?fmt(s)+' (same day)':fmt(add(s,dd[0]))}</td></tr><tr><td>First reply</td><td>${dd[1]==null?'Not required':fmt(add(s,dd[1]))}</td></tr><tr><td>Final response</td><td>${fmt(add(s,dd[2]))}</td></tr><tr><td>Level 1 limit (then Account Manager)</td><td>${fmt(add(s,10))}</td></tr></table></div>`};
+ el.oninput=go;el.onchange=go;go();
+};
+COMP.ladder=el=>{
+ const L=[['Helpdesk','Agent, then Helpdesk Lead (Baker Tafader, 01279 358 400)'],['Account Manager','For example Matthew Hedges'],['Commercial Manager','Zoe Carter, Director of Commercial Operations'],['CEO','Mark Coull']];
+ el.innerHTML=`<div class="fld"><label for="dy">Working days since the complaint was received: <b id="dyv">1</b></label><input type="range" id="dy" min="1" max="40" value="1"></div><div class="lad" style="margin-top:12px">${L.map((l,i)=>`<div class="lv" data-l="${i}"><div class="no">${i+1}</div><div><b>${l[0]}</b><small>${l[1]}</small><small>Working days ${i*10+1} to ${i*10+10}</small></div></div>`).join('')}</div>`;
+ const go=()=>{const d=+$('#dy',el).value;$('#dyv',el).textContent=d;$$('.lv',el).forEach((x,i)=>x.classList.toggle('on',Math.min(3,Math.floor((d-1)/10))===i))};
+ el.oninput=go;go();
+};
+COMP.pid=el=>{
+ const parts=[['Hi, ','',0],['Jane Whitfield','Patient name','b'],[' (DOB ','',0],['14/03/1961','Date of birth','b'],[') is on list 3 in ','',0],['Endoscopy Room 3','Room is fine','g'],['. Her ','',0],['NHS number 999 000 1234','NHS number','b'],[' is not matching. Hospital number ','',0],['RX-48213','Hospital number (our preferred identifier)','g'],['. Device serial ','',0],['IP-20-0457','Device serial is fine','g'],['. Call ','',0],['Ms Patel (ward sister)','Staff business contact, normal','g'],[' on 01279 555 0100.','',0]];
+ let sel={},done=false;
+ const draw=()=>{el.innerHTML=`<div class="mock pid"><div class="mh">${ico('ticket')}<b>Ticket text</b><span class="pill">Tap anything that should not be in a ticket</span></div><div class="mb">${parts.map((p,i)=>p[2]===0?p[0]:`<span class="w ${sel[i]?'sel':''} ${done?(p[2]==='b'?(sel[i]?'good':'bad'):(sel[i]?'bad':'')):''}" data-i="${i}" tabindex="0" role="button">${p[0]}</span>`).join('')}</div></div><button class="btn" id="chk">Check</button> <span id="pr"></span>`;
+  $('#chk',el).onclick=()=>{done=true;const bad=parts.map((p,i)=>[p,i]).filter(([p])=>p[2]==='b');const hit=bad.filter(([p,i])=>sel[i]).length;const wrong=parts.map((p,i)=>[p,i]).filter(([p,i])=>p[2]==='g'&&sel[i]).length;draw();$('#pr',el).innerHTML=`<b>${hit} of ${bad.length}</b> identifiers found${wrong?`, ${wrong} harmless item${wrong>1?'s':''} flagged`:''}. Remove the patient name, date of birth and NHS number. Keep the hospital number, room, device serial and the staff contact.`}};
+ el.onclick=e=>{const w=e.target.closest('.w');if(!w||done)return;sel[w.dataset.i]=!sel[w.dataset.i];draw()};
+ el.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('w')){e.preventDefault();e.target.click()}};
+ draw();
+};
+COMP.capture=el=>{
+ const I=['Caller name, role and Trust or site','Callback number and best time','Device and location (room or ward)','What happened and when','How many times, and what was tried','What outcome they want','Flag questions: safety, personal data, security','Reference given, owner and next update time stated'];
+ el.innerHTML=I.map((x,i)=>`<label class="tg"><input type="checkbox"><span>${x}</span></label>`).join('')+`<p class="pill" id="cc">0 of ${I.length} captured</p>`;
+ el.onchange=()=>{$('#cc',el).textContent=`${$$('input:checked',el).length} of ${I.length} captured`};
+};
+COMP.who=(el,done)=>{
+ const first=(S.name||'').split(' ')[0];
+ if(S.email){el.innerHTML=`<div class="idp"><div><h3>Welcome, ${first||'colleague'}</h3><p>Taking this course as <b>${S.email.replace(/[<>&"]/g,'')}</b>. Your certificate will carry your name.</p></div><button class="btn ghost" id="nu">Not you?</button></div>`;
+  $('#nu',el).onclick=()=>{if(confirm('Start again as someone else? Progress in this browser will be cleared.')){S={done:{},q:{},sc:{},name:'',fin:null,cur:S.cur,rec:null};save();paintWho();show(S.cur||0,true)}}}
+ else{el.innerHTML=`<div class="idp"><div><h3>Who is taking this course?</h3><p>Enter your work email. Your name is taken from it and printed on your certificate.</p></div><form id="f" style="display:flex;gap:8px;flex-wrap:wrap"><input id="em" type="email" required placeholder="first.last@company.com" autocomplete="email" aria-label="Work email"><button class="btn red" type="submit">Continue</button></form></div><p id="er" style="color:var(--red);margin:-6px 0 12px;display:none">Please enter a valid email address.</p>`;
+  $('#f',el).onsubmit=e=>{e.preventDefault();const v=$('#em',el).value.trim();if(!validEmail(v)){$('#er',el).style.display='block';return}setIdentity(v);if(done)done();else show(S.cur||0,true)}}
+};
+const RT=()=>!!(window.claude&&claude.use);
+async function recordCompletion(){
+ if(S.rec&&S.rec.score===S.fin.score&&S.rec.date===S.fin.date)return S.rec.ok;
+ let ok=false;
+ try{if(window.claude&&claude.use){const db=await claude.use('db'),us=await claude.use('user');if(db&&us){const id=await us.id();if(id){await db.doc('completions/'+id).set({email:S.email||'',name:S.name||'',score:S.fin.score,date:S.fin.date,at:new Date().toISOString(),course:'Complaints in Practice'});ok=true}}}}catch(e){ok=false}
+ S.rec={ok,score:S.fin.score,date:S.fin.date};save();return ok}
+function mailLink(){const nm=S.name||'',sub='Complaints in Practice completed: '+nm,body=['Complaints in Practice (ISO 10002:2018) completed.','','Name: '+nm,'Email: '+(S.email||''),'Score: '+S.fin.score+' out of 20 (pass mark 16)','Date: '+S.fin.date,'','My certificate image is attached.'].join('\n');
+ return 'mailto:'+REPORT_TO+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
+async function certPNG(){const svg=certSVG(S.name,S.fin.score,S.fin.date).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1132" ',1);
+ const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await new Promise((r,j)=>{img.onload=r;img.onerror=j});
+ const c=document.createElement('canvas');c.width=1600;c.height=1132;c.getContext('2d').drawImage(img,0,0);
+ return await new Promise(r=>c.toBlob(r,'image/png'))}
+COMP.fin=el=>{
+ let qs=[],i=0,ans=[],stage=S.fin?'cert':'intro';
+ const draw=()=>{
+  if(!S.email){COMP.who(el,()=>draw());return}
+  if(stage==='intro'){el.innerHTML=`<div class="panel"><h3>20 questions, pass mark 16</h3><p>The questions focus on customer care and complaints handling, with the process and data rules underneath. Options are shuffled each attempt. You can retake as often as you like.</p>${S.fin?`<p class="pill ok">Already passed: ${S.fin.score}/20 on ${S.fin.date}</p>`:''}<button class="btn red" id="go">${S.fin?'Retake':'Start assessment'}</button> ${S.fin?'<button class="btn ghost" id="cv">View certificate</button>':''}</div>`;
+   $('#go',el).onclick=()=>{qs=shuffle(FIN).map(q=>{const idx=shuffle(q.o.map((_,k)=>k));return{q:q.q,o:idx.map(k=>q.o[k]),a:idx.indexOf(q.a),w:q.w,t:FINT[FIN.indexOf(q)]}});i=0;ans=[];stage='q';draw()};
+   const cv=$('#cv',el);if(cv)cv.onclick=()=>{stage='cert';draw()};}
+  else if(stage==='q'){const q=qs[i],a=ans[i];
+   el.innerHTML=`<div class="q"><div class="qt">Question ${i+1} of ${qs.length}<br>${q.q}</div>${q.o.map((o,k)=>`<button class="opt ${a!=null&&k===q.a?'ok':''} ${a===k&&k!==q.a?'no':''}" data-k="${k}" ${a!=null?'disabled':''}>${o}</button>`).join('')}${a!=null?`<div class="fb ${a===q.a?'ok':'no'}"><b>${a===q.a?'Correct.':'Not this time.'}</b> ${q.w}</div><div style="margin-top:10px"><button class="btn red" id="nx">${i<qs.length-1?'Next':'See result'}</button></div>`:''}</div>`;
+   el.onclick=e=>{const b=e.target.closest('.opt');if(b&&ans[i]==null){ans[i]=+b.dataset.k;draw()}};
+   const nx=$('#nx',el);if(nx)nx.onclick=()=>{if(i<qs.length-1){i++;draw()}else{stage='res';draw()}}}
+  else if(stage==='res'){const sc=ans.filter((a,k)=>a===qs[k].a).length;const pass=sc>=16;
+   if(pass){S.fin={score:sc,date:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};S.done.m11=true;save();nav()}
+   const R=82,C=2*Math.PI*R,col=pass?'#17744A':'#B80F2E',ang=(16/20)*2*Math.PI-Math.PI/2;
+   const tx=100+(R+13)*Math.cos(ang),ty=100+(R+13)*Math.sin(ang),tx2=100+(R-13)*Math.cos(ang),ty2=100+(R-13)*Math.sin(ang);
+   const ring=`<svg class="rg" viewBox="0 0 200 200" role="img" aria-label="Score ${sc} out of 20, pass mark 16"><circle cx="100" cy="100" r="${R}" fill="none" stroke="#EBF0F5" stroke-width="18"/><circle cx="100" cy="100" r="${R}" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${(sc/20*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 100 100)"/><line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${tx2.toFixed(1)}" y2="${ty2.toFixed(1)}" stroke="#1F2336" stroke-width="3"/><text x="100" y="108" text-anchor="middle" font-family="Arial" font-size="46" font-weight="700" fill="#1F2336">${sc}</text><text x="100" y="132" text-anchor="middle" font-family="Arial" font-size="15" fill="#5A6479">out of 20</text></svg>`;
+   const tc=TOPICS.map((t,ti)=>{const idx=qs.map((q,k)=>q.t===ti?k:-1).filter(k=>k>=0);const ok=idx.filter(k=>ans[k]===qs[k].a).length;return{t,ti,ok,n:idx.length,p:ok/idx.length}});
+   const weak=tc.filter(x=>x.p<.75).sort((x,y)=>x.p-y.p);
+   const miss=qs.map((q,k)=>({q,k})).filter(x=>ans[x.k]!==x.q.a);
+   el.innerHTML=`<div class="panel"><div class="ring">${ring}<div><span class="pill ${pass?'ok':'r'}">${pass?'Passed':'Not yet'}</span><h3 style="margin:8px 0 6px">${pass?'Well done: '+sc+' of 20':'You scored '+sc+' of 20'}</h3><p>${pass?'You passed the pass mark of 16. Add your name next to complete your certificate.':`You need 16 to pass, so you are ${16-sc} answer${16-sc===1?'':'s'} short. Look at where the marks went, revisit those modules, then try again. The questions and options are shuffled each time.`}</p><button class="btn red" id="nxt">${pass?'Go to certificate':'Try again'}</button></div></div></div>
+   <div class="inf"><h4>Where your marks went</h4>${tc.map(x=>`<div class="tp"><span>${x.t.n}</span><div class="t"><b style="width:${x.p*100}%;background:${x.p>=.75?'#17744A':x.p>=.5?'#8F5500':'#B80F2E'}"></b></div><span>${x.ok}/${x.n}</span></div>`).join('')}
+   ${!pass&&weak.length?`<h4 style="margin-top:14px">Revisit these modules</h4><div class="rv">${weak.flatMap(x=>x.t.m.map(m=>`<button data-rv="${m}">${m}. ${MODS[m].t}</button>`)).filter((v,i,a)=>a.indexOf(v)===i).join('')}</div>`:''}</div>
+   ${miss.length?`<details class="inf"><summary style="cursor:pointer;font-weight:700">Review the ${miss.length} you missed</summary>${miss.map(x=>`<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px"><p style="margin:0 0 6px"><b>${x.k+1}. ${x.q.q}</b></p><p style="margin:0 0 4px;color:var(--red)">Your answer: ${ans[x.k]!=null?x.q.o[ans[x.k]]:'none'}</p><p style="margin:0 0 4px;color:var(--ok)">Correct answer: ${x.q.o[x.q.a]}</p><p style="margin:0;color:var(--muted)">${x.q.w}</p></div>`).join('')}</details>`:''}`;
+   $('#nxt',el).onclick=()=>{stage=pass?'cert':'intro';draw()};
+   $$('[data-rv]',el).forEach(b=>b.onclick=()=>show(+b.dataset.rv))}
+  else{el.innerHTML=`<div class="certwrap" id="cw">${certSVG(S.name,S.fin.score,S.fin.date)}</div>
+<div class="panel act" style="margin-top:14px"><h3>Send your certificate to the Compliance team</h3>
+${RT()?`<div class="stp"><span class="c">1</span><div><b>Result recorded</b> <span class="pill" id="rec">Recording...</span></div></div>`:''}
+<div class="stp"><span class="c">${RT()?2:1}</span><div><button class="btn ghost" id="sv">Save certificate image</button> <span id="svm" style="font-size:.88rem;color:var(--muted)"></span></div></div>
+<div class="stp"><span class="c">${RT()?3:2}</span><div><button class="btn red" id="em">Email it to the Compliance team</button><p style="font-size:.88rem;color:var(--muted);margin:6px 0 0">Opens your email with the message ready. Attach the saved image, then send.</p></div></div></div>
+<div class="panel" style="margin-top:12px"><div class="fld"><label for="nm">Name on your certificate</label><input id="nm" value="${(S.name||'').replace(/"/g,'&quot;')}" autocomplete="name" placeholder="Type your full name"></div><p style="font-size:.88rem;color:var(--muted);margin:6px 0 0">Taken from your email address. Change it here if it is not right.</p></div>
+<div style="margin-top:12px"><button class="btn ghost" id="again">Retake the assessment</button></div>`;
+   const stat=()=>!RT()?null:recordCompletion().then(ok=>{const p=$('#rec',el);if(p){p.className='pill '+(ok?'ok':'w');p.textContent=ok?'Recorded for the Compliance team':'Not recorded here: please use step 3'}});
+   if(RT())stat();
+   $('#nm',el).oninput=e=>{S.name=e.target.value;$('#cw',el).innerHTML=certSVG(S.name,S.fin.score,S.fin.date);S.rec=null;save();paintWho()};
+   $('#nm',el).onchange=()=>stat();
+   $('#em',el).onclick=()=>{const a=document.createElement('a');a.href=mailLink();document.body.appendChild(a);a.click();a.remove()};
+   $('#sv',el).onclick=async()=>{const m=$('#svm',el);m.textContent='';try{const blob=await certPNG(),fn='Certificate-'+(S.name||'learner').replace(/[^A-Za-z0-9]+/g,'-')+'.png';const d=window.claude&&claude.use?await claude.use('downloads'):null;if(d){await d.save({filename:fn,data:blob});m.textContent='Saved.'}else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();m.textContent='Saved.'}}catch(e){m.textContent=(e&&e.code==='declined')?'Not saved.':'Could not save here: take a screenshot instead.'}};
+   $('#again',el).onclick=()=>{stage='intro';draw()}}
+ };
+ draw();
+};
+
+/* ---------- tab content ---------- */
+const TABS={
+ chan:[
+  {t:'Zendesk ticket',h:`<div class="two"><div><h4>What good looks like</h4><ul class="t"><li>Tag and prioritise as a complaint the moment you recognise one. Your Helpdesk Lead will show you the exact fields on our plan.</li><li>Public reply for the customer. <b>Internal note</b> for anything about data handling, flags or escalation.</li><li>One ticket per complaint. Merge duplicates carefully so the history stays readable.</li><li>If a screenshot shows identifiers, do not quote them anywhere. Ask for a hospital number next time.</li><li>Help Scout is still in use. The same rules apply there.</li></ul></div><div><div class="say"><b>Say this</b>Thank you for raising this. We are treating it as a complaint, reference [ref]. [Name] owns it and will update you by [day, time].</div><div class="avoid" style="margin-top:10px"><b>Avoid</b>Sorry for any inconvenience. We will look into it.</div></div></div>`},
+  {t:'Email',h:`<div class="two"><div><h4>What good looks like</h4><ul class="t"><li>A complaint in a personal inbox is not yet a complaint in our system. Forward it to support so it becomes a ticket, and say so to the sender.</li><li>Keep the reference in the subject line and keep the thread together.</li><li>Check the sender domain is the Trust’s before acting on any instruction involving data.</li><li>No patient identifiers in replies or attachments. Use the hospital number.</li><li>Avoid reply-all to wide lists. Reply to the person who wrote.</li></ul></div><div><div class="say"><b>Say this</b>I have logged your email as a complaint (ref [ref]). Because it mentions patient care, I have treated it as priority 1 and [Name] will be in touch by [time].</div><div class="avoid" style="margin-top:10px"><b>Avoid</b>Leaving it sitting in your inbox until you have an answer.</div></div></div>`},
+  {t:'Phone',h:`<div class="two"><div><h4>What good looks like</h4><ul class="t"><li>Let them finish. Do not interrupt or defend.</li><li>Capture the facts live in the ticket as you speak.</li><li>Ask the three flag questions in your head throughout.</li><li>Close with a read-back, a reference, a named owner and a time.</li><li>Write it up and confirm by email the same day. A call you did not record did not happen.</li></ul></div><div><div class="say"><b>Say this</b>Let me read that back to make sure I have it right. Your reference is [ref]. Baker Tafader will call you by [time]. I will email you this summary today.</div><div class="avoid" style="margin-top:10px"><b>Avoid</b>Promising a fix, naming a patient, or telling them to “just email it”.</div></div></div>`}]
+};
+
+/* ---------- modules ---------- */
+
+/* ---------- infographics ---------- */
+const fst=(ic,h,p,tag='div',extra='')=>`<${tag} class="fs" ${extra}><span class="c">${ic}</span><b>${h}</b>${p}</${tag}>`;
+const INF={
+ stats:()=>`<div class="stats"><div class="stat"><b>11</b><span>Modules</span></div><div class="stat"><b>8</b><span>Scenarios</span></div><div class="stat"><b>20</b><span>Final questions</span></div><div class="stat r"><b>16</b><span>Pass mark</span></div><div class="stat"><b>2.5h</b><span>In total</span></div></div>`,
+ effect:()=>`<div class="inf"><h4>One complaint, two outcomes</h4>
+  <div class="lane-t g">Handled well</div><div class="flow good">${fst(ico('mail'),'Complaint arrives','Any channel')}${fst(ico('clock'),'Same-day acknowledgement','Reference, owner, next update')}${fst(ico('check'),'Honest dates','Plain English updates')}${fst(ico('loop'),'Fixed and explained','Cause removed')}${fst(ico('award'),'Trust stays','Proof for the renewal')}</div>
+  <div class="lane-t b">Handled badly</div><div class="flow bad">${fst(ico('mail'),'Complaint arrives','Any channel')}${fst('?','Vague reply','No owner, no date')}${fst(ico('lock'),'Patient data repeated','In the thread')}${fst('10','Chaser at day ten','Third contact')}${fst(ico('flag'),'Trust looks elsewhere','Logged beside our rivals')}</div></div>
+  <div class="inf"><h4>How one ticket can reach the regulator</h4><div class="flow navy">${fst(ico('ticket'),'Ticket','A complaint is logged')}${fst(ico('loop'),'Repeat problem','Especially around patient data')}${fst(ico('users'),'Trust DPO, Caldicott Guardian or SIRO','Asks us to explain')}${fst(ico('shield'),'ICO','Where the Trust must report')}</div></div>`,
+ dataflow:()=>`<div class="inf"><h4>Who decides, who acts, who tells whom</h4><div class="flow">${fst(ico('users'),'1. Trust decides','Controller: why and how patient data is used')}${fst(ico('book'),'2. We act','Processor: on documented instructions (Art 28(3)(a))')}${fst(ico('flag'),'3. Something goes wrong','We tell the Trust without undue delay (Art 33(2))')}${fst(ico('shield'),'4. Trust decides on the ICO','72 hours, where reporting is required')}</div></div>`,
+ hub:()=>`<div class="inf"><h4>One complaint can wake up many standards</h4><div class="hub">
+  <div class="n"><b>ISO 10002</b>how we run it</div><div class="n"><b>ISO 9001</b>customer comms, corrective action</div><div class="n"><b>ISO 27001</b>incident response</div>
+  <div class="n"><b>UK GDPR</b>Art 28, 32, 33</div><div class="core">One complaint</div><div class="n"><b>UK MDR Part 4A</b>2, 10, 15 day clocks</div>
+  <div class="n"><b>DCB0129</b>clinical risk</div><div class="n"><b>ISO 13485</b>in preparation</div><div class="n"><b>NIS 2, Cyber Essentials</b>security basics</div></div></div>`,
+ ribbon:(J)=>`<div class="inf"><h4>The eight steps (tap one to open it)</h4><div class="flow s8">${J.map((j,i)=>fst(`${i+1}`,j[0],'','button',`data-jump="${i}"`)).join('')}</div></div>`,
+ triage:()=>`<div class="inf"><h4>Triage decision in four moves</h4><div class="dec">${fst(ico('clip'),'1. Log it','Reference, who, what, when')}${fst(ico('flag'),'2. Ask three questions','Patient safety? Personal data? Security?')}<div class="out"><div class="o r"><b>Any yes, or not sure: P1</b>Acknowledge today. Safety, data and security routes start in parallel.</div><div class="o n"><b>All no: P2, P3 or P4</b>Choose by impact. Acknowledge within one working day.</div></div></div></div>`,
+ clocks:()=>{const rows=[['P1',0,2,10,'r'],['P2',1,3,10,''],['P3',1,5,20,'s'],['P4',1,null,20,'s']];const p=d=>(d/20*100)+'%';
+  return `<div class="inf"><h4>Priority sets the clock (working days)</h4><div class="gt">${rows.map(r=>`<div class="lbl">${r[0]}</div><div class="lane"><div class="bar2 ${r[4]}" style="width:${p(r[3])}">Final: day ${r[3]}</div><div class="dot" style="left:max(${p(r[1])},10px)" title="Acknowledge"></div>${r[2]?`<div class="dia" style="left:${p(r[2])}" title="First reply"></div>`:''}</div>`).join('')}<span></span><div class="ax"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div>
+  <div class="legend"><span><i class="d"></i>Acknowledge (P1 the same day, others by day 1)</span><span><i class="m"></i>First reply (P4: not required)</span><span><i class="b"></i>Final response</span></div></div>
+  <div class="inf"><h4>Regulatory clocks that run alongside (calendar days from awareness)</h4><div class="hb"><span>Serious public health threat</span><div class="t"><b style="width:${2/15*100}%">2</b></div><span>Death or serious deterioration</span><div class="t"><b style="width:${10/15*100}%">10</b></div><span>Any other serious incident</span><div class="t"><b style="width:100%">15</b></div></div></div>`},
+ channels:()=>`<div class="inf"><h4>Three doors, one record</h4><div class="cv"><div class="src"><div><span class="ci">${ico('ticket')}</span>Zendesk ticket</div><div><span class="ci">${ico('mail')}</span>Email</div><div><span class="ci">${ico('phone')}</span>Phone call</div></div><div class="ar">&rarr;</div><div class="core2"><b>One complaint record in Zendesk</b>Help Scout complaints are logged and linked here too</div><div class="ar">&rarr;</div><div class="outs"><div>Same reference</div><div>Same owner</div><div>Same clock</div></div></div></div>`,
+ safe:()=>`<div class="inf"><h4>What a safe ticket looks like</h4><div class="cmp"><div class="tk ok"><div class="h"><span>Safe ticket</span><span>${ico('check')}</span></div><div class="rw"><span>Hospital number</span><span class="good">4471920</span></div><div class="rw"><span>Location</span><span class="good">Endoscopy room 3</span></div><div class="rw"><span>Device serial</span><span class="good">IP-2231</span></div><div class="rw"><span>Detail</span><span class="good">Light fails mid-list, error 41</span></div></div>
+  <div class="tk no"><div class="h"><span>Unsafe ticket</span><span>&#10005;</span></div><div class="rw"><span>Patient name</span><span class="bad">[name]</span></div><div class="rw"><span>Date of birth</span><span class="bad">[date]</span></div><div class="rw"><span>Attachment</span><span class="bad">patient list.png</span></div><div class="rw"><span>Detail</span><span class="bad">Full history pasted in</span></div></div></div></div>`,
+ ladder:()=>`<div class="inf"><h4>Forty working days, four owners</h4><div class="tl"><div style="background:#1F2336"><b>Helpdesk</b>Days 1 to 10</div><div style="background:#2F3A5C"><b>Account Manager</b>Days 11 to 20</div><div style="background:#475569"><b>Commercial Manager</b>Days 21 to 30</div><div style="background:#B80F2E"><b>CEO</b>Days 31 to 40</div></div><div class="par"><b>P1 flags run in parallel from day 0:</b> safety (Helpdesk Lead and PRRC), data (DPO and the Trust), security (CSO and IT Manager). The ladder never delays them.</div></div>`,
+ loop:()=>`<div class="inf"><h4>The loop that keeps customers</h4><div class="flow">${fst(ico('check'),'Close','Outcome recorded')}${fst(ico('chart'),'Learn','Root cause logged')}${fst(ico('loop'),'Fix','Corrective action raised')}${fst(ico('mail'),'Tell','Customer knows what changed')}</div><div class="par" style="background:var(--navy)">&#8635; Fewer repeats, more trust, and the evidence a Trust looks for at renewal.</div></div>`
+};
+const MODS=[
+{id:'m0',t:'Start here',ic:'home',html:()=>`
+<div class="hero"><div class="kick">nexus|hdc staff training</div><h1>Complaints in Practice</h1><p style="margin-top:10px;max-width:60ch">How we use ISO 10002:2018 every day on Zendesk tickets, emails and phone calls, and why doing it well keeps NHS customers with us.</p></div>
+<div data-c="who"></div>
+${INF.stats()}
+<div class="grid">
+<div class="card"><div class="ic">${ico('shield')}</div><h3>Who it is for</h3><p>Everyone who speaks to customers: helpdesk, account managers, commercial and anyone who ever picks up a ticket, email or call.</p></div>
+<div class="card"><div class="ic">${ico('users')}</div><h3>Our position</h3><p>We are the data <b>processor</b>. NHS Trusts and hospitals are the data <b>controller</b>. That shapes what we do and say on every contact.</p></div>
+<div class="card"><div class="ic">${ico('clock')}</div><h3>How long</h3><p>About two and a half hours in total. Do one module at a time. Progress is saved in this browser.</p></div></div>
+<div class="sec"><h3>How the course works</h3><ul class="t"><li>Modules 1 to 8 teach, with a short check at the end of each.</li><li>Module 9 is the scenario lab: eight everyday cases across tickets, email and phone.</li><li>Module 10 closes the loop. Module 11 is a 20 question assessment and your certificate.</li></ul></div>
+${callout('The one idea','A complaint is a free audit from a customer who still wants to work with us. Our job is to listen, log it, act on it, learn from it and show our workings.')}
+<div class="sec"><h3>What you will be able to do</h3><div class="grid">${['Explain why complaints handling protects contracts','Tell controller and processor duties apart','Triage with three flag questions and pick the priority','Handle a complaint on any channel without leaking patient data','Escalate on the ladder, and in parallel when it is P1','Close the loop so the same problem is not repeated'].map((x,i)=>`<div class="card" style="display:flex;gap:10px;align-items:flex-start">${ico('check')}<span>${x}</span></div>`).join('')}</div></div>
+<div class="nav2"><span></span><button class="btn red" data-go="1">Start module 1</button></div>`},
+
+{id:'m1',t:'Why we do this',ic:'chart',html:()=>`
+<div class="hero"><div class="kick">Module 1</div><h2>Why we do this</h2><p style="margin-top:8px">Complaints handling is how customers judge us after something goes wrong. It is also how Trusts decide whether to stay.</p></div>
+<div class="sec"><h3>Trusts buy assurance as well as software</h3><p>A hospital choosing or renewing a supplier looks for proof, not promises. Our evidence base includes DSPT (8HD60, Standards Exceeded), ICO registration, DTAC, ISO 27001 and 9001, Cyber Essentials, MHRA registration and DCB0129 clinical safety. Almost every one of those asks the same question: <b>what happens when something goes wrong, and how do you show it?</b></p></div>
+<div class="sec"><h3>What Trusts check, and what we can show</h3></div><div data-c="evid"></div>
+${INF.effect()}
+<div class="sec"><h3>What is at stake</h3><div class="grid">
+<div class="card"><div class="ic">${ico('lock')}</div><h3>Contracts</h3><p>NHS customers can suspend or end contracts. Repeat problems, especially around patient data, reach the Trust’s DPO, Caldicott Guardian or SIRO, and then the ICO.</p></div>
+<div class="card"><div class="ic">${ico('shield')}</div><h3>Regulators</h3><p>The ICO can fine up to £17.5m or 4% of turnover, or £8.7m or 2% for lower tier breaches. In March 2025 Advanced Computer Software Group was fined £3.07m, the first UK GDPR fine against a processor, after a ransomware attack on its health and care business. The ICO pointed to gaps in multi-factor authentication, vulnerability scanning and patching.</p></div>
+<div class="card"><div class="ic">${ico('flag')}</div><h3>Patients</h3><p>A device failure in a procedure can delay a patient’s care. Our complaints route is how those signals reach the people who can act on them.</p></div></div></div>
+<div class="sec"><h3>How one ticket becomes a renewal, or does not</h3><div class="two">
+<div class="panel"><span class="pill ok">Handled well</span><p style="margin-top:8px">Acknowledged the same day, owner named, honest dates, no patient data in the reply, fixed and explained, cause removed. The Trust sees a supplier that behaves like the process says. That goes into the next review.</p></div>
+<div class="panel"><span class="pill r">Handled badly</span><p style="margin-top:8px">Vague reply, no owner, a patient name repeated in the thread, a chaser at day ten. The Trust writes it down. By renewal it is on a list next to our competitors.</p></div></div></div>
+${callout('Measured, not guessed','We track complaint volumes, closure times, repeat rates and satisfaction (CSAT) so we can show the effect on retention with our own numbers. You feed those numbers every time you log and close a complaint properly.')}
+<div class="sec"><h3>Module check</h3></div><div data-c="quiz:m1"></div>
+<div class="nav2"><button class="btn ghost" data-go="0">Back</button><button class="btn red" data-go="2">Next module</button></div>`},
+
+{id:'m2',t:'Processor and controller',ic:'users',html:()=>`
+<div class="hero"><div class="kick">Module 2</div><h2>Our role: processor, not controller</h2><p style="margin-top:8px">The Trust decides why and how patient data is used. We process it on its documented instructions. Every contact you handle needs that in the back of your mind.</p></div>
+${INF.dataflow()}
+<div class="grid"><div class="card"><h3>Controller: the Trust</h3><ul class="t"><li>Decides purposes and means</li><li>Owns the patient relationship</li><li>Decides who has access</li><li>Decides on ICO reporting (72 hours where required)</li></ul></div>
+<div class="card"><h3>Processor: nexus|hdc</h3><ul class="t"><li>Acts on documented instructions (Art 28(3)(a))</li><li>Keeps data secure and confidential</li><li>Tells the Trust about a breach without undue delay (Art 33(2))</li><li>Helps the Trust with its duties and with data subject rights</li><li>Returns or deletes data at the end</li></ul></div></div>
+<div class="sec"><h3>Sort the decision</h3><p>Tap who decides in each case.</p></div><div data-c="sorter"></div>
+${callout('Four rules at the desk','1. If a Trust instruction touches patient data, verify who sent it. 2. Never answer a patient about their own record; pass it to the Trust. 3. If we cause or find a data problem, tell the Trust without undue delay. 4. Do not collect more identifiers than you need.')}
+<div class="sec"><h3>Module check</h3></div><div data-c="quiz:m2"></div>
+<div class="nav2"><button class="btn ghost" data-go="1">Back</button><button class="btn red" data-go="3">Next module</button></div>`},
+
+{id:'m3',t:'The standards behind it',ic:'book',html:()=>`
+<div class="hero"><div class="kick">Module 3</div><h2>One complaint, many standards</h2><p style="margin-top:8px">Our complaints system sits on top of ISO 9001 and 27001. ISO 10002 is how we run it. The others tell us what a given complaint may trigger.</p></div>
+${INF.hub()}
+<div class="grid">
+<div class="card"><h3>ISO 10002:2018</h3><p>Guiding principles (4), complaints-handling framework (5), planning, design and development (6), operation (7.1 to 7.9: communication, receipt, tracking, acknowledgement, initial assessment, investigation, response, communicating the decision, closing) and maintenance and improvement (8.1 to 8.7, from collecting information to continual improvement).</p></div>
+<div class="card"><h3>ISO 9001:2015</h3><p>8.2.1 customer communication. 9.1.2 customer satisfaction. 9.1.3 analysis and evaluation. 10.2 nonconformity and corrective action.</p></div>
+<div class="card"><h3>ISO 27001:2022</h3><p>Annex A 5.24 to 5.28: plan, assess, respond to, learn from and collect evidence of incidents.</p></div>
+<div class="card"><h3>UK GDPR and DPA 2018</h3><p>Art 28 (processor duties), Art 32 (security), Art 33 (breach: processor tells controller without undue delay).</p></div>
+<div class="card"><h3>UK MDR 2002 Part 4A</h3><p>Post-market surveillance and vigilance. Serious incident clocks of 2, 10 and 15 calendar days from when we become aware. In force 16 June 2025.</p></div>
+<div class="card"><h3>DCB0129</h3><p>Clinical risk management for manufacturers. Complaints and incidents feed the hazard log.</p></div>
+<div class="card"><h3>ISO 13485 (in preparation)</h3><p>8.2.2 complaint handling. Our system is designed to meet it when we certify.</p></div>
+<div class="card"><h3>ISO 42001, NIS 2, Cyber Essentials</h3><p>AI governance feedback, an internal 24h/72h incident benchmark (not a legal duty), and the security basics a report may expose.</p></div></div>
+<div class="sec"><h3>Which standards wake up for which event?</h3></div><div data-c="matrix"></div>
+${callout('What this means for you','You do not need to quote clauses to customers. You need to run the same steps every time, so one good record satisfies all of them.')}
+<div class="sec"><h3>Module check</h3></div><div data-c="quiz:m3"></div>
+<div class="nav2"><button class="btn ghost" data-go="2">Back</button><button class="btn red" data-go="4">Next module</button></div>`},
+
+{id:'m4',t:'The complaint journey',ic:'route',html:()=>{
+ const J=[
+  ['Hear it','ISO 10002 7.1, 7.2','Any expression of dissatisfaction where a response is expected, about our product, our service or the complaints process itself. They need not say the word complaint. When in doubt, log it.','Tag it in the ticket.','Forward to support so it becomes a ticket.','Note it in the ticket as you talk.'],
+  ['Log it','ISO 10002 7.3','Reference, who, Trust and site, device, what happened, when, what outcome they want, channel. Hospital number only; never a patient name.','One ticket per complaint.','Keep the reference in the subject.','Capture live, read back at the end.'],
+  ['Acknowledge','ISO 10002 7.4; ISO 9001 8.2.1','Within one working day for every priority (P1 the same working day). Give the reference, the owner and the next update time.','Public reply from a macro, edited.','Reply from the shared mailbox.','Say it on the call and confirm in writing today.'],
+  ['Assess','ISO 10002 7.5','Three flag questions, then the priority. Any flag is P1 and starts the parallel routes. Choose the owner.','Set priority and tags; internal note with flags.','Same, in the ticket you create.','Decide during the call; the flags can change the call.'],
+  ['Investigate','ISO 10002 7.6','Fair and objective. Check the history, logs and repeats. Never start by blaming the customer.','Internal notes for working, public for updates.','Keep one thread.','Call back with facts, not a hunch.'],
+  ['Respond','ISO 10002 7.7, 7.8','Within the clock. Plain English: what we found, what we did, what happens next, and how to take it further.','Public reply, no identifiers.','Reply to the person who wrote.','Call, then follow up in writing.'],
+  ['Close','ISO 10002 7.9; ISO 9001 9.1.2','Outcome agreed or recorded, customer told, satisfaction asked for (CSAT).','Solve only when the record is complete.','Confirm by email.','Confirm by email.'],
+  ['Learn','ISO 10002 8.2, 8.7; ISO 9001 9.1.3, 10.2','Root cause logged, corrective action raised where needed, trends reported to management review.','Use the cause field.','Tell the Helpdesk Lead about patterns.','Same.']];
+ return `
+<div class="hero"><div class="kick">Module 4</div><h2>The complaint journey</h2><p style="margin-top:8px">Eight steps, the same on every channel. Open each step to see what it looks like on a ticket, an email and a call.</p></div>
+${INF.ribbon(J)}
+${J.map((j,i)=>`<details class="j" ${i===0?'open':''}><summary><span class="num">${i+1}</span>${j[0]}<small>${j[1]}</small></summary><div class="jb"><p>${j[2]}</p><div class="grid"><div class="card"><h4>${ico('ticket')} Zendesk</h4><p>${j[3]}</p></div><div class="card"><h4>${ico('mail')} Email</h4><p>${j[4]}</p></div><div class="card"><h4>${ico('phone')} Phone</h4><p>${j[5]}</p></div></div></div></details>`).join('')}
+${callout('Escalation is a thread, not a step','At any point, if it is unresolved, it climbs the ladder (module 8). If a flag is raised, the safety, data and security routes start immediately and run alongside.')}
+<div class="sec"><h3>Module check</h3></div><div data-c="quiz:m4"></div>
+<div class="nav2"><button class="btn ghost" data-go="3">Back</button><button class="btn red" data-go="5">Next module</button></div>`}},
+
+{id:'m5',t:'Triage: flags, priority, clocks',ic:'flag',html:()=>`
+<div class="hero"><div class="kick">Module 5</div><h2>Triage in under a minute</h2><p style="margin-top:8px">Three questions decide how fast we move. Try the triage tool, then the clock calculator.</p></div>
+${INF.triage()}
+<div class="sec"><h3>Triage tool</h3></div><div data-c="triage"></div>
+${callout('Not sure means yes','If you cannot tell whether a flag applies, treat it as yes and ask the Helpdesk Lead. Nobody downgrades a flag alone, and nothing is ever lost by flagging early.')}
+<div class="sec"><h3>Regulatory clocks that run alongside</h3><div class="scroll"><table><tr><th>Rule</th><th>Clock</th><th>Who owns it</th></tr>
+<tr><td>UK MDR Part 4A: serious public health threat</td><td>2 calendar days</td><td>PRRC</td></tr>
+<tr><td>UK MDR Part 4A: death or unanticipated serious deterioration</td><td>10 calendar days</td><td>PRRC</td></tr>
+<tr><td>UK MDR Part 4A: any other serious incident</td><td>15 calendar days</td><td>PRRC</td></tr>
+<tr><td>UK GDPR: processor to controller</td><td>Without undue delay</td><td>DPO</td></tr>
+<tr><td>UK GDPR: controller to ICO, where required</td><td>72 hours</td><td>Trust</td></tr>
+<tr><td>NIS 2 benchmark (internal only)</td><td>24h early warning, 72h notification</td><td>CSO</td></tr></table></div></div>
+${INF.clocks()}
+<div class="sec"><h3>Clock calculator</h3></div><div data-c="clock"></div>
+<div class="sec"><h3>Module check</h3></div><div data-c="quiz:m5"></div>
+<div class="nav2"><button class="btn ghost" data-go="4">Back</button><button class="btn red" data-go="6">Next module</button></div>`},
+
+{id:'m6',t:'Tickets, emails and calls',ic:'mail',html:()=>`
+<div class="hero"><div class="kick">Module 6</div><h2>Three channels, one standard</h2><p style="margin-top:8px">The channel changes how you act. It never changes the standard.</p></div>
+${INF.channels()}
+<div data-c="tabs:chan"></div>
+<div class="sec"><h3>Phone: the capture list</h3><p>Tick what you have before the caller hangs up.</p></div><div data-c="capture"></div>
+${callout('Escalation phone numbers','The Helpdesk Lead is Baker Tafader, 01279 358 400. Ask the Helpdesk Lead for the current P1 contact list.')}
+<div class="sec"><h3>Module check</h3></div><div data-c="quiz:m6"></div>
+<div class="nav2"><button class="btn ghost" data-go="5">Back</button><button class="btn red" data-go="7">Next module</button></div>`},
+
+{id:'m7',t:'Patient data and security',ic:'lock',html:()=>`
+<div class="hero"><div class="kick">Module 7</div><h2>Keep patient data out of the queue</h2><p style="margin-top:8px">The cleanest breach is the one that never enters our systems.</p></div>
+<div class="grid">
+<div class="card"><h3>Hospital number only</h3><p>It covers date of birth, address and phone. Never a patient name or description in a ticket, email or attachment.</p></div>
+<div class="card"><h3>NHS number</h3><p>Only in exceptional circumstances, for example where it is the only way to find the correct patient because of multiple procedure identifiers. The Trust need not provide it. As a processor we can propose but not demand it (Art 28(3)(a)).</p></div>
+<div class="card"><h3>Where it applies</h3><p>Solus Endoscopy and Solus Clinical support. Hardware support does not need any patient identifier.</p></div></div>
+${INF.safe()}
+<div class="sec"><h3>Spot the identifiers</h3></div><div data-c="pid"></div>
+<div class="sec"><h3>When identifiers arrive anyway</h3><ul class="t"><li>Do not copy, forward or quote them.</li><li>Record the handling in an internal note, and tell the Helpdesk Lead.</li><li>Follow the patient data SOP, “Handling Patient Data Received in a Support Ticket, Email or Attachment”.</li><li>Ask the Trust for a hospital number next time.</li><li>If it repeats, the Trust’s DPO, Caldicott Guardian or SIRO is told, and after that the ICO if needed.</li></ul></div>
+<div class="sec"><h3>Controller instructions on data</h3><ul class="t"><li><b>Data access requests</b>: signed request, call-back verification, independent check, encrypted delivery, deleted after the Trust acknowledges.</li><li><b>Deletion</b>: deleting in the Solus screen only hides data. Permanent deletion needs a database script, run on the Trust’s verified instruction.</li><li><b>Security events</b>: log in the Security Breaches list (ISMS-IR-002), tell the CSO (AbedGraham) and IT Manager (Zoran Rajnic), and the DPO.</li></ul></div>
+<div class="sec"><h3>Module check</h3></div><div data-c="quiz:m7"></div>
+<div class="nav2"><button class="btn ghost" data-go="6">Back</button><button class="btn red" data-go="8">Next module</button></div>`},
+
+{id:'m8',t:'Escalation',ic:'ladder',html:()=>`
+<div class="hero"><div class="kick">Module 8</div><h2>The escalation ladder</h2><p style="margin-top:8px">Four levels, ten working days at each. Slide through the days to see who owns the complaint.</p></div>
+${INF.ladder()}
+<div data-c="ladder"></div>
+<div class="sec"><h3>Outside the ladder</h3><div class="grid">
+<div class="card"><div class="ic">${ico('flag')}</div><h3>P1 routes run in parallel</h3><p>Safety, data and security flags start immediately: Helpdesk Lead and PRRC, DPO and the Trust, CSO and IT Manager. The ladder never delays them.</p></div>
+<div class="card"><div class="ic">${ico('shield')}</div><h3>External routes</h3><p>MHRA for device safety. The Trust’s DPO or the ICO for personal data. The contract dispute route for commercial disputes.</p></div>
+<div class="card"><div class="ic">${ico('users')}</div><h3>Hand over properly</h3><p>Timeline, what we tried, what the customer wants, repeats, commitments, next date. Tell the customer who now owns it.</p></div></div></div>
+<div class="sec"><h3>Module check</h3></div><div data-c="quiz:m8"></div>
+<div class="nav2"><button class="btn ghost" data-go="7">Back</button><button class="btn red" data-go="9">Scenario lab</button></div>`},
+
+{id:'m9',t:'Scenario lab',ic:'lab',html:()=>`
+<div class="hero"><div class="kick">Module 9</div><h2>Scenario lab</h2><p style="margin-top:8px">Eight everyday cases across Zendesk, email and phone. Each wrong choice tells you why. Finish all eight to complete the module.</p></div>
+<div data-c="lab"></div>
+<div class="nav2"><button class="btn ghost" data-go="8">Back</button><button class="btn red" data-go="10">Next module</button></div>`},
+
+{id:'m10',t:'Closing the loop',ic:'loop',html:()=>`
+<div class="hero"><div class="kick">Module 10</div><h2>Close, learn, tell the customer</h2><p style="margin-top:8px">A complaint is only finished when the cause is fixed and the customer knows.</p></div>
+${INF.loop()}
+<div class="grid">
+<div class="card"><div class="ic">${ico('check')}</div><h3>Close properly</h3><p>Outcome recorded and communicated, satisfaction asked for, root cause logged.</p></div>
+<div class="card"><div class="ic">${ico('loop')}</div><h3>Raise corrective action</h3><p>If the cause is ours and could recur, raise a corrective action (ISMS-CAR-001). ISO 9001 10.2.</p></div>
+<div class="card"><div class="ic">${ico('chart')}</div><h3>Feed the trends</h3><p>Volumes, repeats, closure times and CSAT go to management review (ISO 9001 9.1.3, ISO 10002 clause 8).</p></div></div>
+<div class="sec"><h3>Your ten rules for the desk</h3><ol class="t">
+<li>If they are unhappy and expect an answer, it is a complaint.</li><li>Log it on the channel it arrived on.</li><li>Acknowledge within one working day, same day for P1.</li><li>Ask the three flag questions every time.</li><li>Any flag is P1. Not sure means yes.</li><li>Hospital number only.</li><li>Internal notes for handling, public replies for the customer.</li><li>Name an owner and a date in every reply.</li><li>Escalate on the ladder, and in parallel for P1.</li><li>Close with the cause recorded.</li></ol></div>
+${callout('Where to find more','The Helpdesk cards (H1 to H6), posters and SOPs are in the QMS pack. Your Helpdesk Lead and the Process Owner (Lindsay Kuzu) can answer questions.')}
+<div class="sec"><h3>Module check</h3></div><div data-c="quiz:m10"></div>
+<div class="nav2"><button class="btn ghost" data-go="9">Back</button><button class="btn red" data-go="11">Final assessment</button></div>`},
+
+{id:'m11',t:'Assessment and certificate',ic:'award',html:()=>`
+<div class="hero"><div class="kick">Module 11</div><h2>Final assessment</h2><p style="margin-top:8px">Twenty questions on customer care and complaints handling. Pass mark 16 of 20.</p></div>
+<div data-c="fin"></div>
+<div class="nav2"><button class="btn ghost" data-go="10">Back</button><span></span></div>`}
+];
+
+/* ---------- shell ---------- */
+function nav(){
+ $('#rail').innerHTML=MODS.map((m,i)=>`<button data-go="${i}" class="${S.done[m.id]||(i===0&&S.cur>0)?'done':''}" ${i===S.cur?'aria-current="true"':''}><span class="n">${i}</span>${ico(m.ic)}<span class="lbl-long">${m.t}</span><span class="tick">${ico('check')}</span></button>`).join('');
+ const n=MODS.filter((m,i)=>S.done[m.id]).length,tot=MODS.length-1;
+ $('#pt').textContent=`${n} of ${tot}`;$('#pb').style.width=(n/tot*100)+'%';
+}
+function show(i,noscroll){
+ S.cur=i;save();const m=MODS[i];
+ $('#main').innerHTML=m.html();
+ $$('[data-c]').forEach(el=>{const [t,k]=el.dataset.c.split(':');COMP[t](el,k)});
+ nav();paintWho();if(!noscroll)window.scrollTo({top:0});
+}
+document.addEventListener('click',e=>{const jb=e.target.closest('[data-jump]');if(jb){const d=$$('details.j')[+jb.dataset.jump];if(d){$$('details.j').forEach(x=>x.open=false);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}return}const g=e.target.closest('[data-go]');if(g&&!g.closest('[data-c]'))show(+g.dataset.go)});
+show(Math.min(S.cur||0,MODS.length-1),true);
+</script>
+</body>
+</html>
